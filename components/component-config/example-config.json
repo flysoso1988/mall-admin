@@ -1,0 +1,116 @@
+{
+  "_id": "example-component-id",
+  "key": "ceshi",
+  "name": "测试组件",
+  "type": "基础组件",
+  "icon": "vk-icon-batch-apply",
+  "description": "这是一个测试组件，展示优化后的配置结构",
+  "template": "<div class=\"component-preview\">\n  hello {{ text }}\n</div>",
+  "style": ".component-preview {\n  /* 在这里编写组件样式 */\n  padding: {{ padding }}px;\n  margin: 0;\n  background-color: {{ backgroundColor }};\n  color: {{ textColor }};\n  text-align: {{ align }};\n  font-size: {{ fontSize }}px;\n}",
+  "config": {
+    "fields": [
+      {
+        "key": "",
+        "title": "基础设置",
+        "type": "bar-title"
+      },
+      {
+        "key": "text",
+        "title": "显示文本",
+        "type": "text",
+        "default": "wode",
+        "placeholder": "请输入要显示的文本",
+        "tips": "这里输入的内容将显示在组件中"
+      },
+      {
+        "key": "fontSize",
+        "title": "字体大小",
+        "type": "number",
+        "default": 14,
+        "min": 8,
+        "max": 72,
+        "tips": "设置字体大小，单位是像素"
+      },
+      {
+        "key": "",
+        "title": "颜色设置",
+        "type": "bar-title"
+      },
+      {
+        "key": "textColor",
+        "title": "文字颜色",
+        "type": "color",
+        "default": "#333333",
+        "tips": "选择文字颜色"
+      },
+      {
+        "key": "backgroundColor",
+        "title": "背景颜色",
+        "type": "color",
+        "default": "#ff9900",
+        "tips": "选择背景颜色"
+      },
+      {
+        "key": "",
+        "title": "布局设置",
+        "type": "bar-title"
+      },
+      {
+        "key": "padding",
+        "title": "内边距",
+        "type": "number",
+        "default": 10,
+        "min": 0,
+        "max": 50,
+        "tips": "设置内边距大小"
+      },
+      {
+        "key": "align",
+        "title": "对齐方式",
+        "type": "radio",
+        "default": "left",
+        "data": [
+          { "value": "left", "label": "左对齐" },
+          { "value": "center", "label": "居中对齐" },
+          { "value": "right", "label": "右对齐" }
+        ],
+        "tips": "选择文本对齐方式"
+      },
+      {
+        "key": "",
+        "title": "高级设置",
+        "type": "bar-title"
+      },
+      {
+        "key": "showBorder",
+        "title": "显示边框",
+        "type": "switch",
+        "default": false,
+        "tips": "是否显示边框"
+      },
+      {
+        "key": "borderRadius",
+        "title": "边框圆角",
+        "type": "slider",
+        "default": 0,
+        "min": 0,
+        "max": 20,
+        "showInput": true,
+        "tips": "设置边框圆角大小"
+      }
+    ]
+  },
+  "defaultProps": {
+    "text": "wode",
+    "fontSize": 14,
+    "textColor": "#333333",
+    "backgroundColor": "#ff9900",
+    "padding": 10,
+    "align": "left",
+    "showBorder": false,
+    "borderRadius": 0
+  },
+  "sort": 100,
+  "status": 1,
+  "_add_time": 1758824383300
+}

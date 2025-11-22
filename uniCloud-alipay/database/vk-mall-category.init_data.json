@@ -1,0 +1,78 @@
+[
+    {
+        "_id": {
+            "$oid": "674205b3fe975f276649d3b0"
+        },
+        "parent_id": "",
+        "name": "食品",
+        "cover": "",
+        "sort": 1000,
+        "status": 1,
+        "_add_time": 1732380082220,
+        "_add_time_str": "2024-11-24 00:41:22"
+    },
+    {
+        "_id": {
+            "$oid": "674206267ad52ddc6ce230ed"
+        },
+        "parent_id": {
+            "$oid": "674205b3fe975f276649d3b0"
+        },
+        "name": "月饼",
+        "cover": "",
+        "sort": 1000,
+        "status": 1,
+        "_add_time": 1732380196452,
+        "_add_time_str": "2024-11-24 00:43:16"
+    },
+    {
+        "_id": {
+            "$oid": "674208fc8b0da4fe2251b5c3"
+        },
+        "parent_id": {
+            "$oid": "674205b3fe975f276649d3b0"
+        },
+        "name": "好吃的",
+        "sort": 1000,
+        "status": 1,
+        "_add_time": 1732380923359,
+        "_add_time_str": "2024-11-24 00:55:23"
+    },
+    {
+        "_id": {
+            "$oid": "67420b75e0ec19029c486272"
+        },
+        "name": "电脑",
+        "sort": 1000,
+        "status": 0,
+        "_add_time": 1732381555798,
+        "_add_time_str": "2024-11-24 01:05:55",
+        "cover": "https://mp-733dbbad-c950-4a63-9e25-5af50f8c2f12.cdn.bspapp.com/2024/11/24/88676901-17334369-a4d56cb79638d4cdefb2b147760dd684.jpg"
+    },
+    {
+        "_id": {
+            "$oid": "67420be66e5d2d691ca22286"
+        },
+        "parent_id": {
+            "$oid": "67420b75e0ec19029c486272"
+        },
+        "name": "笔记本",
+        "sort": 1000,
+        "status": 1,
+        "_add_time": 1732381668984,
+        "_add_time_str": "2024-11-24 01:07:48"
+    },
+    {
+        "_id": {
+            "$oid": "67420bf3f08210ababceb6e6"
+        },
+        "parent_id": {
+            "$oid": "67420b75e0ec19029c486272"
+        },
+        "name": "平板",
+        "sort": 1000,
+        "status": 1,
+        "_add_time": 1732381681530,
+        "_add_time_str": "2024-11-24 01:08:01"
+    }
+]

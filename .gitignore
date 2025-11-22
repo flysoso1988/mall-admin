@@ -1,0 +1,6 @@
+.vscode
+.hbuilderx
+node_modules
+unpackage
+!unpackage/res
+uniCloud-alipay/cloudfunctions/router/router.param.json

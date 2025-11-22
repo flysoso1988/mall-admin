@@ -1,0 +1,146 @@
+[
+    {
+        "_id": {
+            "$oid": "6743358089bd27450b494b22"
+        },
+        "type": 0,
+        "name": "测试商品",
+        "cover": "https://mp-733dbbad-c950-4a63-9e25-5af50f8c2f12.cdn.bspapp.com/2024/11/24/88676901-17334369-a4d56cb79638d4cdefb2b147760dd684.jpg",
+        "images": "https://mp-733dbbad-c950-4a63-9e25-5af50f8c2f12.cdn.bspapp.com/2024/11/24/88676901-17334369-a4d56cb79638d4cdefb2b147760dd684.jpg",
+        "point": "ddddddd",
+        "category_ids": [
+            {
+                "$oid": "674206267ad52ddc6ce230ed"
+            }
+        ],
+        "group_ids": [
+            {
+                "$oid": "67421156c3b5c9b7d2c41793"
+            }
+        ],
+        "service_ids": [
+            {
+                "$oid": "674218451c90b6f6bac28208"
+            }
+        ],
+        "procode": "qrcfcc123",
+        "content": "<p><img src=\"https://mp-733dbbad-c950-4a63-9e25-5af50f8c2f12.cdn.bspapp.com/2024/11/24/88676901-17334369-a4d56cb79638d4cdefb2b147760dd684.jpg\" alt=\"image\" class=\"vk-data-editor-image\"></p>",
+        "sku_list": [
+            {
+                "sku_name_arr": [
+                    "红色",
+                    "X"
+                ],
+                "sku_name": "",
+                "image": "",
+                "price": 1000,
+                "market_price": 2000,
+                "stock": 100,
+                "weight": 20,
+                "disabled": false
+            },
+            {
+                "sku_name_arr": [
+                    "红色",
+                    "XL"
+                ],
+                "sku_name": "",
+                "image": "",
+                "price": 1000,
+                "market_price": 2000,
+                "stock": 100,
+                "weight": 20,
+                "disabled": false
+            },
+            {
+                "sku_name_arr": [
+                    "红色",
+                    "XLL"
+                ],
+                "sku_name": "",
+                "image": "",
+                "price": 1000,
+                "market_price": 2000,
+                "stock": 100,
+                "weight": 20,
+                "disabled": false
+            },
+            {
+                "sku_name_arr": [
+                    "黄色",
+                    "X"
+                ],
+                "sku_name": "",
+                "image": "",
+                "price": 1000,
+                "market_price": 2000,
+                "stock": 100,
+                "weight": 20,
+                "disabled": false
+            },
+            {
+                "sku_name_arr": [
+                    "黄色",
+                    "XL"
+                ],
+                "sku_name": "",
+                "image": "",
+                "price": 1000,
+                "market_price": 2000,
+                "stock": 100,
+                "weight": 20,
+                "disabled": false
+            },
+            {
+                "sku_name_arr": [
+                    "黄色",
+                    "XLL"
+                ],
+                "sku_name": "",
+                "image": "",
+                "price": 1000,
+                "market_price": 2000,
+                "stock": 100,
+                "weight": 20,
+                "disabled": false
+            }
+        ],
+        "spec_list": [
+            {
+                "name": "颜色",
+                "list": [
+                    {
+                        "name": "红色"
+                    },
+                    {
+                        "name": "黄色"
+                    }
+                ]
+            },
+            {
+                "name": "尺码",
+                "list": [
+                    {
+                        "name": "X"
+                    },
+                    {
+                        "name": "XL"
+                    },
+                    {
+                        "name": "XLL"
+                    }
+                ]
+            }
+        ],
+        "price_type": 0,
+        "is_free_delivery": 0,
+        "sale_num": 0,
+        "start_sale_num": 0,
+        "limit_pre_user": 0,
+        "limit_pre_order": 0,
+        "sort": 1000,
+        "status": 1,
+        "_add_time": 1732457855230,
+        "_add_time_str": "2024-11-24 22:17:35"
+    }
+]

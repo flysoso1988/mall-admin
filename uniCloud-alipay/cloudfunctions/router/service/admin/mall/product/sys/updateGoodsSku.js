@@ -1,0 +1,26 @@
+'use strict';
+module.exports = {
+	/**
+	 * XXXnameXXX
+	 * @url admin/mall/product/sys/updateGoodsSku 前端调用的url参数地址
+	 * data 请求参数
+	 * @param {String} params1  参数1
+	 */
+	main: async (event) => {
+		let { data = {}, userInfo, util, filterResponse, originalParam } = event;
+		let { customUtil, uniID, config, pubFun, vk, db, _, $ } = util;
+		let { _id,sku_list } = data;
+		let res = { code: 0, msg: "" };
+		// 业务逻辑开始-----------------------------------------------------------
+		let num = await vk.baseDao.updateById({
+			dbName: "vk-mall-product",
+			id: _id,
+			dataJson: {
+				sku_list
+			},
+			getUpdateData: false
+		});
+		// 业务逻辑结束-----------------------------------------------------------
+		return res;
+	}
+}

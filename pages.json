@@ -1,0 +1,257 @@
+{
+  "pages": [
+    { "path": "pages/index/index" },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "topWindow": false,
+        "leftWindow": false,
+        "navigationBarTitleText": "登录"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages/mall",
+      "pages": [
+        {
+          "path": "product/list"
+        },
+        {
+          "path": "product/update"
+        },
+        {
+          "path": "order/list"
+        },
+        {
+          "path": "refund/list"
+        },
+        {
+          "path": "comment/list"
+        },
+        {
+          "path": "category/list"
+        },
+        {
+          "path": "group/list"
+        },
+        {
+          "path": "param/list"
+        },
+        {
+          "path": "service/list"
+        },
+        {
+          "path": "insert/index"
+        },
+        {
+          "path": "setting/index"
+        }
+      ]
+    },
+    {
+      "root": "pages/shop",
+      "pages": [{ "path": "index/list" }, { "path": "setting/index" }]
+    },
+    {
+      "root": "pages/member",
+      "pages": [
+        {
+          "path": "list/index"
+        },
+        {
+          "path": "level/index"
+        },
+        {
+          "path": "apply/list"
+        }
+      ]
+    },
+    {
+      "root": "pages/finance",
+      "pages": [
+        {
+          "path": "payorder/index"
+        },
+        {
+          "path": "balance/index"
+        },
+        {
+          "path": "recharge/index"
+        },
+        {
+          "path": "withdraw/index"
+        },
+        {
+          "path": "score/index"
+        }
+      ]
+    },
+    {
+      "root": "pages/marketing",
+      "pages": [
+        {
+          "path": "coupon/index"
+        },
+        {
+          "path": "register/index"
+        },
+        {
+          "path": "recharge/index"
+        },
+        {
+          "path": "discount/index"
+        },
+        {
+          "path": "promotion/index"
+        },
+        {
+          "path": "cashback/index"
+        }
+      ]
+    },
+    {
+      "root": "pages/design",
+      "pages": [
+        {
+          "path": "component/index"
+        },
+        {
+          "path": "page/index"
+        },
+        {
+          "path": "page/update"
+        },
+        {
+          "path": "menu/index"
+        },
+        {
+          "path": "login/index"
+        },
+        {
+          "path": "link/list"
+        }
+      ]
+    },
+    {
+      "root": "pages/system",
+      "pages": [
+        {
+          "path": "user/list"
+        },
+        {
+          "path": "role/list"
+        },
+        {
+          "path": "permission/list"
+        },
+        {
+          "path": "menu/list"
+        },
+        {
+          "path": "app/list"
+        },
+        {
+          "path": "app-upgrade-center/list"
+        }
+      ]
+    },
+    {
+      "root": "pages/setting",
+      "pages": [
+        {
+          "path": "freight/list"
+        },
+        {
+          "path": "store/list"
+        }
+      ]
+    },
+    {
+      "root": "pages/system_uni",
+      "pages": [
+        {
+          "path": "vk-global-data"
+        },
+        {
+          "path": "uni-id-log"
+        },
+        {
+          "path": "opendb-admin-log"
+        },
+        {
+          "path": "vk-components-dynamic"
+        },
+        {
+          "path": "uni-id-files/list"
+        },
+        {
+          "path": "vk-pay-orders"
+        },
+        {
+          "path": "vk-ws-connection"
+        },
+        {
+          "path": "vk-error-log"
+        }
+      ]
+    },
+    {
+      "root": "pages_plugs",
+      "pages": [
+        {
+          "path": "error/404",
+          "style": { "navigationBarTitleText": "页面不存在" }
+        },
+        {
+          "path": "error/403",
+          "style": { "navigationBarTitleText": "无权访问" }
+        },
+        {
+          "path": "error/500",
+          "style": { "navigationBarTitleText": "服务器出错了" }
+        },
+        { "path": "system/user/list" },
+        { "path": "system/role/list" },
+        { "path": "system/permission/list" },
+        { "path": "system/menu/list" },
+        { "path": "system/app/list" },
+        { "path": "system/app-upgrade-center/list" },
+        { "path": "system_uni/vk-global-data" },
+        { "path": "system_uni/uni-id-log" },
+        { "path": "system_uni/opendb-admin-log" },
+        { "path": "system_uni/vk-components-dynamic" },
+        { "path": "system_uni/uni-id-files/list" },
+        { "path": "system_uni/vk-pay-orders" },
+        { "path": "system_uni/vk-ws-connection" },
+        { "path": "system_uni/vk-error-log" },
+        {
+          "path": "system_uni/lucky-draw/list",
+          "style": { "navigationBarTitleText": "抽奖活动" }
+        }
+      ]
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "管理后台",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "topWindow": {
+    "path": "windows/topWindow",
+    "style": {
+      "height": "100px"
+    },
+    "matchMedia": {
+      "minWidth": 0
+    }
+  },
+  "leftWindow": {
+    "path": "windows/leftWindow",
+    "style": {
+      "width": "240px"
+    }
+  }
+}

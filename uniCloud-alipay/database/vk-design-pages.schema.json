@@ -1,0 +1,77 @@
+{
+  "bsonType": "object",
+  "required": ["title", "backgroundColor", "status"],
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "title": {
+      "bsonType": "string",
+      "description": "页面标题",
+      "label": "页面标题",
+      "maxLength": 50
+    },
+    "backgroundColor": {
+      "bsonType": "string",
+      "description": "页面背景色",
+      "label": "页面背景色",
+      "default": "#f5f5f5"
+    },
+    "status": {
+      "bsonType": "int",
+      "description": "页面状态：1-启用，0-禁用",
+      "label": "页面状态",
+      "enum": [0, 1],
+      "default": 1
+    },
+    "components": {
+      "bsonType": "string",
+      "description": "页面组件数据JSON字符串",
+      "label": "页面组件数据"
+    },
+    "user_id": {
+      "bsonType": "string",
+      "description": "创建者用户ID",
+      "label": "创建者用户ID"
+    },
+    "preview_url": {
+      "bsonType": "string",
+      "description": "页面预览URL",
+      "label": "页面预览URL"
+    },
+    "publish_url": {
+      "bsonType": "string",
+      "description": "页面发布URL",
+      "label": "页面发布URL"
+    },
+    "is_published": {
+      "bsonType": "bool",
+      "description": "是否已发布",
+      "label": "是否已发布",
+      "default": false
+    },
+    "publish_time": {
+      "bsonType": "timestamp",
+      "description": "发布时间",
+      "label": "发布时间"
+    },
+    "sort": {
+      "bsonType": "int",
+      "description": "排序值",
+      "label": "排序",
+      "minimum": 0,
+      "maximum": 999,
+      "default": 0
+    },
+    "_add_time": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "label": "创建时间"
+    },
+    "_update_time": {
+      "bsonType": "timestamp",
+      "description": "更新时间",
+      "label": "更新时间"
+    }
+  }
+} 

@@ -1,0 +1,26 @@
+[
+    {
+        "IndexName": "_add_time",
+        "MgoKeySchema": {
+            "MgoIndexKeys": [
+                {
+                    "Name": "_add_time",
+                    "Direction": "1"
+                }
+            ],
+            "MgoIsUnique": false
+        }
+    },
+    {
+        "IndexName": "status",
+        "MgoKeySchema": {
+            "MgoIndexKeys": [
+                {
+                    "Name": "status",
+                    "Direction": "1"
+                }
+            ],
+            "MgoIsUnique": false
+        }
+    }
+]

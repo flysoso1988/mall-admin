@@ -1,0 +1,93 @@
+[
+  {
+    "IndexName": "key_1",
+    "MongodIndexOptions": {
+      "Name": "key_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "key",
+          "Direction": "1"
+        }],
+        "Options": {
+          "unique": true,
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "name_1",
+    "MongodIndexOptions": {
+      "Name": "name_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "name",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "type_1",
+    "MongodIndexOptions": {
+      "Name": "type_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "type",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "status_1",
+    "MongodIndexOptions": {
+      "Name": "status_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "status",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "sort_1",
+    "MongodIndexOptions": {
+      "Name": "sort_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "sort",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "_add_time_1",
+    "MongodIndexOptions": {
+      "Name": "_add_time_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "_add_time",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  }
+] 

@@ -1,0 +1,122 @@
+[
+  {
+    "IndexName": "title_1",
+    "MongodIndexOptions": {
+      "Name": "title_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "title",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "status_1",
+    "MongodIndexOptions": {
+      "Name": "status_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "status",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "user_id_1",
+    "MongodIndexOptions": {
+      "Name": "user_id_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "user_id",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "is_published_1",
+    "MongodIndexOptions": {
+      "Name": "is_published_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "is_published",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "sort_1",
+    "MongodIndexOptions": {
+      "Name": "sort_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "sort",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "_add_time_1",
+    "MongodIndexOptions": {
+      "Name": "_add_time_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "_add_time",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "_update_time_1",
+    "MongodIndexOptions": {
+      "Name": "_update_time_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "_update_time",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  },
+  {
+    "IndexName": "publish_time_1",
+    "MongodIndexOptions": {
+      "Name": "publish_time_1",
+      "Definition": {
+        "Keys": [{
+          "Name": "publish_time",
+          "Direction": "1"
+        }],
+        "Options": {
+          "background": true
+        }
+      }
+    }
+  }
+] 
