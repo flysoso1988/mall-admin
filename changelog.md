@@ -1,3 +1,93 @@
+## 1.23.1（2026-04-15）
+- 【升级】`vk-unicloud-admin-ui` 的 npm 包（执行`npm i vk-unicloud-admin-ui@1.23.0 --registry https://registry.npmjs.org/`）
+- 【优化】一些细节问题
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.23.0（2026-03-20）
+- 【升级】`vk-unicloud-admin-ui` 的 npm 包（执行`npm i vk-unicloud-admin-ui@1.23.0 --registry https://registry.npmjs.org/`）
+- 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+- 【重要】项目使用 `Prettier` 进行统一代码格式化 [传送门](https://vkdoc.fsq.pub/client/codeFormat.html)
+- 【新增】admin 内置组件（涉及云函数请求的组件）新增属性 `encryptAction` 控制请求是否需要加密
+- 【优化】admin 角色默认显示所有菜单，但若 admin 角色若设置了菜单，且菜单数量>0，则以设置的可见菜单为准
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.22.3（2026-03-03）
+* 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.21.9 --registry https://registry.npmjs.org/`）
+* 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+* 【修复】hbx 4.87 版本导入插件会有两个uniCloud目录的问题
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.22.2（2026-02-11）
+* 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.21.9 --registry https://registry.npmjs.org/`）
+* 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+* 【修复】万能表单 `array<object>` 嵌套 `array<object>` 时，弹窗内的确定按钮文字没有显示的问题
+* 【优化】router 内的定时任务支持设置并发执行数，参数名 concurrency [传送门](https://vkdoc.fsq.pub/client/uniCloud/cloudfunctions/timer.html)
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.22.1（2026-02-07）
+* 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.21.8 --registry https://registry.npmjs.org/`）
+* 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+* 【重要】移除 `db_init.json` 单一文件，将其拆分为多文件结构并补全完整表结构，采用新版数据库初始化方案（通过右键 database 目录完成数据库初始化操作）
+* 【重要】Dao 文件升级为 Dao2.0 版本 [传送门](https://vkdoc.fsq.pub/client/uniCloud/db/dao.html)
+* 【新增】登录页面支持参数传 username和password 或 token 进行自动登录
+* 【新增】任意页面传token参数实现自动登录 [传送门](https://vkdoc.fsq.pub/client/vk.userCenter.html#handleautologintoken)
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.22.0（2026-02-07）
+* 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.21.8 --registry https://registry.npmjs.org/`）
+* 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+* 【重要】移除 `db_init.json` 单一文件，将其拆分为多文件结构并补全完整表结构，采用新版数据库初始化方案（通过右键 database 目录完成数据库初始化操作）
+* 【重要】Dao 文件升级为 Dao2.0 版本 [传送门](https://vkdoc.fsq.pub/client/uniCloud/db/dao.html)
+* 【新增】登录页面支持参数传 username和password 或 token 进行自动登录
+* 【新增】任意页面传token参数实现自动登录 [传送门](https://vkdoc.fsq.pub/client/vk.userCenter.html#handleautologintoken)
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.21.4（2026-01-30）
+* 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.21.8 --registry https://registry.npmjs.org/`）
+* 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+* 【修复】websocket 连接管理，部分情况下连接无法删除的问题
+* 【新增】`vk-ws-connection` 表新增 `space_id`、`provider`、`ip` 字段
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.21.3（2025-12-09）
+* 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.21.8 --registry https://registry.npmjs.org/`）
+* 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+* 【修复】万能表格模糊查询时，模糊查询无法查询 * + ? 等特殊符号的问题
+* 【修复】万能表格模糊查询时，新增属性 ignoreCase，如设置为 true，可忽略大小写，默认为 true
+
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.21.2（2025-11-07）
+* 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.21.7 --registry https://registry.npmjs.org/`）
+* 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+* 【重要】万能表格 重构导出Excel功能，导出格式从html调整为xlsx的表格文件（`需替换template.h5.html文件和/static/plugs/exceljs/exceljs.min.js`）[传送门](https://vkdoc.fsq.pub/admin/2/table.html#export-excel)
+* 【重要】新增 前端API vk.pubfn.parseXlsxFile，可直接解析.xlsx格式的文件 [传送门](https://vkdoc.fsq.pub/client/jsapi.html#parsexlsxfile)
+* 【优化】万能表格 exportExcel 新增参数 freezeHeader、autoFilter [传送门](https://vkdoc.fsq.pub/admin/2/table.html#export-excel-3) 
+* 【优化】万能表单 switch 新增参数 inlinePrompt [传送门](https://vkdoc.fsq.pub/admin/components/14%E3%80%81switch.html#demo3)
+
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
+## 1.21.1（2025-09-26）
+* 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.21.0 --registry https://registry.npmjs.org/`）
+* 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
+* 【重要】万能表单 text、textarea 新增属性 trimMode，可以设置过滤空格的模式，默认为 trim（过滤前后空格）[传送门](https://vkdoc.fsq.pub/admin/components/1%E3%80%81text.html#trim-mode)
+* 【修复】权限管理添加父权限可能会报url不能为空的问题
+* 【优化】素材库管理页面新增幻灯片播放模式 [传送门](https://vkdoc.fsq.pub/admin/6/uni-id-files.html#slideshow)
+* 【优化】素材库支持并发上传文件，提升上传速度 [传送门](https://vkdoc.fsq.pub/admin/6/uni-id-files.html#concurrency)
+* 【优化】素材库支持上传远程图片和视频 [传送门](https://vkdoc.fsq.pub/admin/6/uni-id-files.html#remotefile)
+* 【优化】素材库支持显示私有权限的图片和视频
+* 【优化】万能表单 columns 属性内支持直接写 rules（表单验证规则） 
+* 【优化】万能表单 select 新增属性 showDesc [传送门](https://vkdoc.fsq.pub/admin/components/9%E3%80%81select.html#show-desc)
+* 【优化】万能表单 remote-select 新增属性 showDesc 和 group [传送门](https://vkdoc.fsq.pub/admin/components/10%E3%80%81remote-select.html#demo7)
+* 【优化】万能表单 remote-select 的刷新按钮显示在右侧，而非显示在待选项中
+* 【优化】万能表单 file-select 新增 returnType 属性，可控制返回值是 url 或 id [传送门](https://vkdoc.fsq.pub/admin/components/25%E3%80%81file-select.html#fileid)
+* 【优化】万能表单 `array-object` 新增属性 beforeRemove，支持删除前拦截
+
+**特别注意：本次更新需要替换框架内置文件**
+
+- `/router/service/admin/system_uni/uni-id-files/` 整个目录
+
+##### 框架更新步骤 [点击查看](https://vkdoc.fsq.pub/admin/1/update.html)
 ## 1.21.0（2025-07-07）
 * 【升级】`vk-unicloud-admin-ui` 的npm包（执行`npm i vk-unicloud-admin-ui@1.20.15`）
 * 【升级】`vk依赖` [详情](https://ext.dcloud.net.cn/plugin?id=4157&update_log)
@@ -1686,7 +1776,7 @@ let item = that.$refs.table1.getCurrentRow(true);
 ```js
 {
   key:"user_id", title:"用户选择器", type:"remote-select", placeholder:"请输入用户账号/昵称",
-  action:"admin/select/kh/user",
+  action:"admin/system/user/kh/select",
   onChange:function(val, formData, column, index, option){
     // option内的值为与val匹配的选项的数据源完整数据
     console.log(1,val, formData, column, index, option);

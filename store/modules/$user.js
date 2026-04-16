@@ -1,7 +1,7 @@
 /**
  * vuex 用户状态管理模块
  */
-let lifeData = uni.getStorageSync("lifeData") || {};
+let lifeData = uni.getStorageSync('lifeData') || {};
 
 let $user = lifeData.$user || {};
 
@@ -24,28 +24,13 @@ export default {
      */
     userInfo: $user.userInfo || {},
     permission: $user.permission || [],
+    inviteCode: $user.inviteCode || '',
     login: $user.login || {},
-    expressName: $user.expressName || "",
-    /**
-     * vk.getVuex('$user.mchInfo');
-     * vk.getVuex('$user.mchInfo.vip_level_rule');
-     * vk.getVuex('$user.mchInfo.fx.level_rule');
-     */
-    mchInfo: $user.mchInfo || {},
   },
   /**
    * 从基本数据(state)派生的数据，相当于state的计算属性
    */
-  getters: {
-    /**
-     * 获取用户信息（使用计算属性获取）
-     * js调用示例
-     * vk.vuex.getters('$user/getUserInfo');
-     */
-    getUserInfo: (state) => {
-      return state.userInfo;
-    },
-  },
+  getters: {},
   /**
    * 提交更新数据的方法，必须是同步的(如果需要异步使用action)。
    * 每个 mutation 都有一个字符串的 事件类型 (type) 和 一个 回调函数 (handler)。

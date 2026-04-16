@@ -3,14 +3,8 @@
     "IndexName": "mobile",
     "MgoKeySchema": {
       "MgoIndexKeys": [
-        {
-          "Name": "mobile",
-          "Direction": "1"
-        },
-        {
-          "Name": "code",
-          "Direction": "1"
-        }
+        { "Name": "mobile", "Direction": "1" },
+        { "Name": "code", "Direction": "1" }
       ],
       "MgoIsUnique": false
     }
@@ -19,40 +13,18 @@
     "IndexName": "email",
     "MgoKeySchema": {
       "MgoIndexKeys": [
-        {
-          "Name": "email",
-          "Direction": "1"
-        },
-        {
-          "Name": "code",
-          "Direction": "1"
-        }
+        { "Name": "email", "Direction": "1" },
+        { "Name": "code", "Direction": "1" }
       ],
       "MgoIsUnique": false
     }
   },
   {
     "IndexName": "type",
-    "MgoKeySchema": {
-      "MgoIndexKeys": [
-        {
-          "Name": "type",
-          "Direction": "1"
-        }
-      ],
-      "MgoIsUnique": false
-    }
+    "MgoKeySchema": { "MgoIndexKeys": [{ "Name": "type", "Direction": "1" }], "MgoIsUnique": false }
   },
   {
     "IndexName": "state",
-    "MgoKeySchema": {
-      "MgoIndexKeys": [
-        {
-          "Name": "state",
-          "Direction": "1"
-        }
-      ],
-      "MgoIsUnique": false
-    }
+    "MgoKeySchema": { "MgoIndexKeys": [{ "Name": "state", "Direction": "1", "Type": "int" }], "MgoIsUnique": false }
   }
 ]

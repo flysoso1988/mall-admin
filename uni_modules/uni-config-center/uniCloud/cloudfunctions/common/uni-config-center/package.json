@@ -6,8 +6,8 @@
     "keywords": [],
     "author": "DCloud",
     "license": "Apache-2.0",
-    "origin-plugin-dev-name": "uni-config-center",
-    "origin-plugin-version": "0.0.3",
+    "origin-plugin-dev-name": "vk-unicloud-admin",
+    "origin-plugin-version": "1.23.1",
     "plugin-dev-name": "vk-unicloud-admin",
-    "plugin-version": "1.21.0"
+    "plugin-version": "1.23.1"
 }

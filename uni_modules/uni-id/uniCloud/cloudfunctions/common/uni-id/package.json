@@ -14,7 +14,7 @@
         "uni-config-center": "file:..\/..\/..\/..\/..\/uni-config-center\/uniCloud\/cloudfunctions\/common\/uni-config-center"
     },
     "origin-plugin-dev-name": "vk-unicloud-admin",
-    "origin-plugin-version": "1.21.0",
+    "origin-plugin-version": "1.23.1",
     "plugin-dev-name": "vk-unicloud-admin",
-    "plugin-version": "1.21.0"
+    "plugin-version": "1.23.1"
 }
