@@ -152,7 +152,7 @@ export default {
   // 顶部菜单
   topBar: {
     // 是否启用 menuTabs
-    showMenuTabs: true,
+    showMenuTabs: false,
     // logo显示模式，1 纯图片模式 2 图片+文字模式
     logoMode: 1,
     // logo标题
