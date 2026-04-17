@@ -1,651 +1,615 @@
 <template>
-  <view class="page-body">
-    <!-- 页面内容开始 -->
-    <view class="header">
-      <view class="header-left" @click="goback">
-        <i class="el-icon-back"></i>
-        <text>返回</text>
-      </view>
-      <view class="header-right">
-        <view>{{ title }}</view>
-        <view>
-          <el-button size="mini" @click="preview">预览</el-button>
-          <el-button size="mini" @click="save">保存</el-button>
-        </view>
-      </view>
-    </view>
-    <el-row>
-      <el-col :span="5" style="padding: 15px 15px">
-        <scroll-view scroll-y style="height: calc(100vh - 160px)">
-          <el-input
-            v-model="keywords"
-            placeholder="搜索功能/组件"
-            prefix-icon="el-icon-search"
-            size="small"
-            style="margin-bottom: 15px"
-          ></el-input>
-          <el-collapse v-model="activeNames" @change="handleChange">
-            <el-collapse-item
-              v-for="(category, key) in components"
-              :key="key"
-              :title="category.name"
-              :name="category.name"
-            >
-              <div class="component-list">
-                <draggable
-                  class="component-drag-area"
-                  :list="category.children || []"
-                  :group="{ name: 'components', pull: 'clone', put: false }"
-                  :sort="false"
-                  :clone="cloneComponent"
-                  ghost-class="sortable-ghost"
-                  chosen-class="sortable-chosen"
-                >
-                  <div
-                    class="component-item"
-                    v-for="(element, index) in category.children || []"
-                    :key="index"
-                    @click="addToRight(element)"
-                    :class="{ 'selected': selectedComponent && selectedComponent.key === element.key }"
-                  >
-                    <div class="component-icon">
-                      <i :class="element.icon"></i>
-                    </div>
-                    <div class="component-name">
-                      {{ element.name }}
-                    </div>
-                  </div>
-                </draggable>
-              </div>
-            </el-collapse-item>
-          </el-collapse>
-        </scroll-view>
-      </el-col>
-      <el-col :span="13" style="background-color: #f8f8f8">
-        <view style="width: 375px; height: 812px; background-color: #f5f5f5; margin: 0 auto">
-          <view
-            style="
-              height: 47px;
-              background-color: #3772e8;
-              color: #fff;
-              display: flex;
-              justify-content: center;
-              align-items: center;
-            "
+  <view class="page-editor">
+    <div class="editor-header">
+      <div class="header-left">
+        <el-button size="mini" icon="el-icon-arrow-left" @click="goBack">返回</el-button>
+        <el-input v-model="pageData.title" size="mini" class="page-title-input" placeholder="请输入页面标题" />
+      </div>
+      <div class="header-right">
+        <el-button size="mini" @click="savePage">保存</el-button>
+        <el-button size="mini" type="primary" @click="publishPage">发布</el-button>
+      </div>
+    </div>
+    <div class="editor-body">
+      <div class="component-panel">
+        <div class="panel-title">组件库</div>
+        <div class="component-list">
+          <div
+            v-for="comp in componentList"
+            :key="comp.type"
+            class="component-item"
+            draggable="true"
+            @dragstart="onComponentDragStart($event, comp)"
+            @click="onComponentClick(comp)"
           >
-            {{ form.title }}
-          </view>
-          <scroll-view scroll-y style="height: 100%">
-            <draggable class="list-group" :list="form.component" group="components" @change="onListChange" ghost-class="sortable-ghost" chosen-class="sortable-chosen">
-              <div
-                class="list-group-item"
-                v-for="(element, key) in form.component"
-                :key="key"
-                @click="selectComponent(key)"
-                :class="{ 'selected': selectedComponent && selectedComponent.id === element.id }"
-              >
-                <dynamic-component :componentData="element" class="component-preview" />
-                <div class="component-actions" @click.stop="removeComponent(key)">
-                  删除
-                </div>
-              </div>
-            </draggable>
-          </scroll-view>
-        </view>
-      </el-col>
-      <el-col :span="6">
-        <div class="component-config-panel">
-          <h3>组件配置</h3>
-          <div v-if="selectedComponent" class="selected-component-config">
-            <h4>{{ selectedComponent.name }}</h4>
-            <div class="config-item">
-              <label>ID:</label>
-              <span>{{ selectedComponent.id }}</span>
-            </div>
-            <div class="config-item">
-              <label>组件标识:</label>
-              <span>{{ selectedComponent.key }}</span>
-            </div>
-            <div class="config-item">
-              <label>组件类型:</label>
-              <span>{{ selectedComponent.type || selectedComponent.component }}</span>
-            </div>
-            <div class="config-item">
-              <label>属性配置:</label>
-              <div class="props-config">
-                <!-- 使用新的配置表单组件 -->
-                <component-config-form
-                  v-if="selectedComponent.config && selectedComponent.config.fields"
-                  :component-data="selectedComponent"
-                  :config-fields="selectedComponent.config.fields"
-                  @update:props="handlePropsUpdate"
-                />
-                <!-- 兼容旧的简单配置方式 -->
-                <div v-else-if="selectedComponent.props && Object.keys(selectedComponent.props).length > 0">
-                  <div v-for="(value, key) in selectedComponent.props" :key="key" class="prop-item">
-                    <label>{{ key }}:</label>
-                    <el-input
-                      :value="value"
-                      @input="updatePropValue(key, $event)"
-                      size="small"
-                      style="margin-bottom: 10px;"
-                    />
-                  </div>
-                </div>
-                <div v-else class="no-config">
-                  暂无属性配置
-                </div>
-              </div>
-            </div>
-            <div class="config-item">
-              <label>样式配置:</label>
-              <div class="style-config">
-                <div v-if="selectedComponent.style && Object.keys(selectedComponent.style).length > 0">
-                  <div v-for="(value, key) in selectedComponent.style" :key="key" class="style-item">
-                    <label>{{ key }}:</label>
-                    <el-input
-                      :value="value"
-                      @input="updateStyleValue(key, $event)"
-                      size="small"
-                      style="margin-bottom: 10px;"
-                    />
-                  </div>
-                </div>
-                <div v-else class="no-config">
-                  暂无样式配置
-                </div>
-              </div>
-            </div>
-          </div>
-          <div v-else class="no-component-selected">
-            请选择一个组件
+            <i :class="comp.icon"></i>
+            <span>{{ comp.label }}</span>
           </div>
         </div>
-      </el-col>
-    </el-row>
-    <!-- 页面内容结束 -->
+      </div>
+      <div
+        class="canvas-area"
+        @dragover.prevent="onCanvasDragOver"
+        @drop="onCanvasDrop"
+        @click="onCanvasClick"
+      >
+        <div class="canvas-inner">
+          <div
+            v-for="(comp, index) in pageData.components"
+            :key="comp.id"
+            class="canvas-component"
+            :class="{
+              selected: selectedComponentId === comp.id,
+              dragging: draggingIndex === index,
+              'drag-over-top': dropTargetIndex === index && draggingIndex > index,
+              'drag-over-bottom': dropTargetIndex === index && draggingIndex < index
+            }"
+            draggable="true"
+            @dragstart="onCanvasComponentDragStart($event, index)"
+            @dragover.prevent="onCanvasComponentDragOver($event, index)"
+            @drop.prevent="onCanvasComponentDrop($event, index)"
+            @dragend="onCanvasComponentDragEnd"
+            @click.stop="selectComponent(comp.id)"
+          >
+            <div v-if="comp.type === 'text'" class="render-text" :style="{fontSize:comp.props.fontSize+'px',color:comp.props.color,textAlign:comp.props.textAlign,fontWeight:comp.props.bold?'bold':'normal'}">{{ comp.props.content }}</div>
+            <div v-else-if="comp.type === 'image'" class="render-image">
+              <img v-if="comp.props.src" :src="comp.props.src" :style="{width:comp.props.width,height:comp.props.height,borderRadius:comp.props.borderRadius}" @error="onImageError($event)" />
+              <div v-if="!comp.props.src" class="image-placeholder"><i class="el-icon-picture"></i><span>暂无图片</span></div>
+            </div>
+            <div v-else-if="comp.type === 'button'" class="render-button">
+              <button :style="{width:comp.props.width,height:comp.props.height,backgroundColor:comp.props.bgColor,color:comp.props.textColor,borderRadius:comp.props.borderRadius,border:'none'}">{{ comp.props.text }}</button>
+            </div>
+            <div v-else-if="comp.type === 'swiper'" class="render-swiper">
+              <div v-if="comp.props.images && comp.props.images.length > 0" class="swiper-box">
+                <div v-for="(img, idx) in comp.props.images" :key="idx" class="swiper-item">
+                  <img :src="img.src" />
+                </div>
+              </div>
+              <div v-else class="swiper-placeholder"><i class="el-icon-picture-outline"></i><span>请添加轮播图片</span></div>
+            </div>
+            <div v-else-if="comp.type === 'goodsCard'" class="render-goods-card">
+              <div class="goods-card">
+                <img v-if="comp.props.image" :src="comp.props.image" class="goods-image" @error="onImageError($event)" />
+                <div v-if="!comp.props.image" class="goods-image-placeholder"><i class="el-icon-goods"></i></div>
+                <div class="goods-info">
+                  <div class="goods-title">{{ comp.props.title }}</div>
+                  <div class="goods-price">
+                    <span class="price">￥{{ comp.props.price }}</span>
+                    <span v-if="comp.props.originalPrice > 0" class="original-price">￥{{ comp.props.originalPrice }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div v-if="selectedComponentId === comp.id" class="component-actions">
+              <i class="el-icon-delete" @click.stop="deleteComponent(comp.id)"></i>
+            </div>
+          </div>
+          <div v-if="pageData.components.length === 0" class="canvas-empty">
+            <i class="el-icon-plus"></i>
+            <span>从左侧拖拽组件到此处</span>
+          </div>
+        </div>
+      </div>
+      <div class="props-panel">
+        <div class="panel-title">属性编辑</div>
+        <div v-if="selectedComponent" class="props-content">
+          <div v-for="prop in currentPropsConfig" :key="prop.key" class="prop-item">
+            <label>{{ prop.label }}</label>
+            <el-input v-if="prop.type === 'text'" v-model="selectedComponent.props[prop.key]" size="mini" />
+            <el-input-number v-else-if="prop.type === 'number'" v-model="selectedComponent.props[prop.key]" size="mini" controls-position="right" />
+            <div v-else-if="prop.type === 'color'" class="color-input">
+              <el-color-picker v-model="selectedComponent.props[prop.key]" size="mini" />
+              <el-input v-model="selectedComponent.props[prop.key]" size="mini" style="flex:1" />
+            </div>
+            <el-select v-else-if="prop.type === 'select'" v-model="selectedComponent.props[prop.key]" size="mini">
+              <el-option v-for="opt in prop.options" :key="opt.value" :label="opt.label" :value="opt.value" />
+            </el-select>
+            <el-switch v-else-if="prop.type === 'switch'" v-model="selectedComponent.props[prop.key]" />
+            <el-input v-else-if="prop.type === 'textarea'" v-model="selectedComponent.props[prop.key]" type="textarea" size="mini" :rows="3" />
+          </div>
+        </div>
+        <div v-else class="props-empty">
+          <span>请选择组件</span>
+        </div>
+      </div>
+    </div>
   </view>
 </template>
 
 <script>
-let that; // 当前页面对象
-let vk = uni.vk; // vk实例
-import draggable from "vuedraggable";
-import DynamicComponent from '@/components/dynamic-component/dynamic-component.vue';
-import ComponentConfigForm from '@/components/component-config/component-config-form.vue';
+let vk = uni.vk;
+let that;
+
 export default {
-  components: {
-    draggable,
-    DynamicComponent,
-  },
   data() {
-    // 页面数据变量
     return {
-      title: "",
-      keywords: "",
-      components: [],
-      form: {
-        title: "默认标题",
-        component: [],
+      pageData: {
+        id: '',
+        title: '未命名页面',
+        components: []
       },
-      activeNames: [],
-      selectedComponent: null,
+      componentList: [
+        { type: 'text', label: '文本', icon: 'el-icon-document', defaultProps: { content: '请输入文本', fontSize: 14, color: '#333333', textAlign: 'left', bold: false } },
+        { type: 'image', label: '图片', icon: 'el-icon-picture', defaultProps: { src: '', width: '100%', height: '200px', borderRadius: '0' } },
+        { type: 'button', label: '按钮', icon: 'el-icon-circle-plus', defaultProps: { text: '按钮', bgColor: '#409EFF', textColor: '#ffffff', width: '120px', height: '40px', borderRadius: '4px' } },
+        { type: 'swiper', label: '轮播', icon: 'el-icon-picture-outline', defaultProps: { images: [], autoplay: true, interval: 3000, indicatorDots: true } },
+        { type: 'goodsCard', label: '商品卡片', icon: 'el-icon-goods', defaultProps: { image: '', title: '商品标题', price: 0, originalPrice: 0 } }
+      ],
+      componentPropsConfig: {
+        text: [
+          { key: 'content', label: '文本内容', type: 'textarea' },
+          { key: 'fontSize', label: '字体大小', type: 'number' },
+          { key: 'color', label: '文字颜色', type: 'color' },
+          { key: 'textAlign', label: '对齐方式', type: 'select', options: [{ label: '左对齐', value: 'left' }, { label: '居中', value: 'center' }, { label: '右对齐', value: 'right' }] },
+          { key: 'bold', label: '加粗', type: 'switch' }
+        ],
+        image: [
+          { key: 'src', label: '图片地址', type: 'text' },
+          { key: 'width', label: '宽度', type: 'text' },
+          { key: 'height', label: '高度', type: 'text' },
+          { key: 'borderRadius', label: '圆角', type: 'text' }
+        ],
+        button: [
+          { key: 'text', label: '按钮文字', type: 'text' },
+          { key: 'bgColor', label: '背景颜色', type: 'color' },
+          { key: 'textColor', label: '文字颜色', type: 'color' },
+          { key: 'width', label: '宽度', type: 'text' },
+          { key: 'height', label: '高度', type: 'text' },
+          { key: 'borderRadius', label: '圆角', type: 'text' }
+        ],
+        swiper: [
+          { key: 'images', label: '图片列表(JSON)', type: 'textarea' },
+          { key: 'autoplay', label: '自动播放', type: 'switch' },
+          { key: 'interval', label: '间隔时间(ms)', type: 'number' },
+          { key: 'indicatorDots', label: '显示指示器', type: 'switch' }
+        ],
+        goodsCard: [
+          { key: 'image', label: '商品图片', type: 'text' },
+          { key: 'title', label: '商品标题', type: 'text' },
+          { key: 'price', label: '现价', type: 'number' },
+          { key: 'originalPrice', label: '原价', type: 'number' }
+        ]
+      },
+      selectedComponentId: null,
+      draggingComponent: null,
+      draggingIndex: -1,
+      dropTargetIndex: -1
     };
   },
-  // 监听 - 页面每次【加载时】执行(如：前进)
+  computed: {
+    selectedComponent() {
+      if (!this.selectedComponentId) return null;
+      return this.pageData.components.find(c => c.id === this.selectedComponentId);
+    },
+    currentPropsConfig() {
+      if (!this.selectedComponent) return [];
+      return this.componentPropsConfig[this.selectedComponent.type] || [];
+    }
+  },
   onLoad(options = {}) {
     that = this;
     vk = that.vk;
     that.options = options;
     that.init(options);
   },
-  // 监听 - 页面【首次渲染完成时】执行。注意如果渲染速度快，会在页面进入动画完成前触发
-  onReady() {},
-  // 监听 - 页面每次【显示时】执行(如：前进和返回) (页面每次出现在屏幕上都触发，包括从下级页面点返回露出当前页面)
-  onShow() {},
-  // 监听 - 页面每次【隐藏时】执行(如：返回)
-  onHide() {},
-  // 函数
   methods: {
-    // 处理配置表单更新
-    handlePropsUpdate(newProps) {
-      if (this.selectedComponent) {
-        this.selectedComponent.props = { ...newProps };
-      }
-    },
-    
-    // 页面数据初始化函数
     init(options) {
-      console.log(getCurrentPages());
-      const { id } = options;
-      that.title = id ? "编辑页面" : "添加页面";
-      if (id) {
-        that.getPage(id);
+      if (options.id) {
+        that.loadPage(options.id);
+      } else {
+        that.pageData = {
+          id: 'page_' + Date.now(),
+          title: '未命名页面',
+          components: []
+        };
       }
-      that.getComponents();
     },
-    getPage(id) {
-      vk.callFunction({
-        url: "admin/design/page/sys/getInfo",
-        data: { id },
-      }).then((res) => {
-        vk.pubfn.objectAssign(that.form, res.data);
+    async loadPage(id) {
+      const res = await vk.callFunction({
+        url: 'admin/design/page/sys/get',
+        data: { id }
       });
+      if (res.code === 0) {
+        that.pageData = res.data;
+      }
     },
-    getComponents() {
-      vk.callFunction({
-        url: "admin/design/page/sys/getComponents",
-        data: {},
-        success: (res) => {
-          console.log(res);
-          // 根据type分组
-          const groupMap = new Map();
-
-          res.rows.forEach((item) => {
-            const key = item.type;
-
-            // 检查 Map 中是否已经有这个分组
-            if (!groupMap.has(key)) {
-              // 如果没有，就创建一个新的分组对象并放入 Map
-              groupMap.set(key, {
-                name: key,
-                children: [],
-              });
-            }
-
-            // 获取对应的分组对象，并将当前项添加到 children 数组中
-            groupMap.get(key).children.push(item);
-          });
-
-          // Map 的 values() 返回一个迭代器，用 Array.from() 将其转换为数组
-          const finalResult = Array.from(groupMap.values());
-          console.log(finalResult);
-          that.components = finalResult;
-          that.activeNames = vk.pubfn.arrayObjectGetArray(finalResult, "name");
-        },
+    async savePage() {
+      const res = await vk.callFunction({
+        url: 'admin/design/page/sys/update',
+        data: that.pageData
       });
+      if (res.code === 0) {
+        vk.alert('保存成功');
+      } else {
+        vk.alert('保存失败');
+      }
     },
-    // 点击左侧项目添加到右侧
-    addToRight(original) {
-      console.log("添加到右侧", original, this.form);
-      const { key, name, icon, props, component, style, defaultProps, template } = original;
-      
-      // 解析默认配置
-      let parsedDefaultProps = {};
-      try {
-        if (defaultProps && typeof defaultProps === 'string') {
-          parsedDefaultProps = JSON.parse(defaultProps);
-        } else if (defaultProps && typeof defaultProps === 'object') {
-          parsedDefaultProps = defaultProps;
+    async publishPage() {
+      const res = await vk.callFunction({
+        url: 'admin/design/page/sys/publish',
+        data: { id: that.pageData.id }
+      });
+      if (res.code === 0) {
+        vk.alert('发布成功');
+      } else {
+        vk.alert('发布失败');
+      }
+    },
+    goBack() {
+      vk.navigateTo('/pages/design/page/index');
+    },
+    onComponentDragStart(event, comp) {
+      that.draggingComponent = comp;
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = 'copy';
+      }
+    },
+    onComponentClick(comp) {
+      that.addComponent(comp);
+    },
+    onCanvasDragOver(event) {
+      event.preventDefault();
+    },
+    onCanvasDrop(event) {
+      if (that.draggingComponent) {
+        that.addComponent(that.draggingComponent);
+        that.draggingComponent = null;
+      }
+    },
+    onCanvasClick() {
+      that.selectedComponentId = null;
+    },
+    selectComponent(id) {
+      that.selectedComponentId = id;
+    },
+    onCanvasComponentDragStart(event, index) {
+      that.draggingIndex = index;
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = 'move';
+      }
+    },
+    onCanvasComponentDragOver(event, index) {
+      event.preventDefault();
+      that.dropTargetIndex = index;
+    },
+    onCanvasComponentDrop(event, index) {
+      if (that.draggingIndex !== -1 && that.draggingIndex !== index) {
+        that.moveComponent(that.draggingIndex, index);
+      }
+      that.draggingIndex = -1;
+      that.dropTargetIndex = -1;
+    },
+    onCanvasComponentDragEnd() {
+      that.draggingIndex = -1;
+      that.dropTargetIndex = -1;
+    },
+    addComponent(compConfig, index = -1) {
+      const newComponent = {
+        id: 'comp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+        type: compConfig.type,
+        props: { ...compConfig.defaultProps }
+      };
+      if (index === -1 || index >= that.pageData.components.length) {
+        that.pageData.components.push(newComponent);
+      } else {
+        that.pageData.components.splice(index, 0, newComponent);
+      }
+      that.selectedComponentId = newComponent.id;
+    },
+    moveComponent(fromIndex, toIndex) {
+      const components = that.pageData.components;
+      const [removed] = components.splice(fromIndex, 1);
+      components.splice(toIndex, 0, removed);
+    },
+    deleteComponent(id) {
+      that.$confirm('确定要删除此组件吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        const index = that.pageData.components.findIndex(c => c.id === id);
+        if (index !== -1) {
+          that.pageData.components.splice(index, 1);
+          if (that.selectedComponentId === id) {
+            that.selectedComponentId = null;
+          }
         }
-      } catch (e) {
-        console.error('解析默认配置失败:', e);
-      }
-      
-      // 合并默认配置和组件配置
-      const componentData = {
-        id: vk.pubfn.createOrderNo("M", 10),
-        key,
-        name,
-        icon,
-        component,
-        template: template || '',
-        props: { ...parsedDefaultProps, ...(props || {}) },
-        style: style || {},
-      };
-      
-      this.form.component.push(componentData);
-      
-      // 自动选中新添加的组件
-      this.$nextTick(() => {
-        this.selectComponent(this.form.component.length - 1);
-      });
+      }).catch(() => {});
     },
-    // 手风琴变化处理
-    handleChange(val) {
-      console.log("手风琴展开面板：", val);
-    },
-    // 克隆组件方法
-    cloneComponent(original) {
-      console.log("克隆组件:", original);
-      const { key, name, icon, props, component, style, template } = original;
-      return {
-        id: vk.pubfn.createOrderNo("M", 10),
-        key,
-        name,
-        icon,
-        component,
-        template: template || '',
-        props,
-        style,
-      };
-    },
-    // 列表变化事件
-    onListChange(evt) {
-      console.log("列表变化:", evt);
-    },
-    // 移除组件
-    removeComponent(index) {
-      this.form.component.splice(index, 1);
-      console.log("移除组件，剩余:", this.form.component);
-    },
-    // 选择组件
-    selectComponent(index) {
-      if (this.form.component[index]) {
-        // 确保组件有必要的属性
-        const component = this.form.component[index];
-        if (!component.props) component.props = {};
-        if (!component.style) component.style = {};
-        this.selectedComponent = component;
-      }
-    },
-    // 更新属性值
-    updatePropValue(key, value) {
-      if (this.selectedComponent) {
-        this.$set(this.selectedComponent.props, key, value);
-      }
-    },
-    // 更新样式值
-    updateStyleValue(key, value) {
-      if (this.selectedComponent) {
-        this.$set(this.selectedComponent.style, key, value);
-      }
-    },
-    preview() {},
-    save() {
-      console.log("保存", that.form);
-      const url = that.form._id ? "admin/design/page/sys/update" : "admin/design/page/sys/add";
-
-      vk.callFunction({
-        url,
-        title: "请求中...",
-        data: that.form,
-        success: (res) => {
-          this.$notify({
-            title: "成功",
-            message: "这是一条成功的提示消息",
-            type: "success",
-            duration: 2000,
-            onClose: () => {
-              const pages = getCurrentPages();
-              const page = pages[pages.length - 2];
-              page.refresh();
-              vk.navigateBack();
-            },
-          });
-        },
-      });
-    },
-    goback() {
-      vk.navigateBack();
-    },
-    // 页面跳转
-    pageTo(path) {
-      vk.navigateTo(path);
-    },
-  },
-  // 计算属性
-  computed: {},
+    onImageError(event) {
+      event.target.style.display = 'none';
+      const placeholder = event.target.parentElement.querySelector('.image-placeholder, .goods-image-placeholder');
+      if (placeholder) placeholder.style.display = 'flex';
+    }
+  }
 };
 </script>
+
 <style lang="scss" scoped>
-.page-body {
-  padding: 0;
-  height: calc(100vh - 110px);
-  overflow: hidden;
+.page-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f5f5f5;
 }
-.header {
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+}
+.header-left, .header-right {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 10px 15px;
-  border-bottom: 1px solid #ebebeb;
-  &-left {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    border-right: 1px solid #ebebeb;
-    padding-right: 24px;
-  }
-  &-right {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex: 1;
-  }
+  gap: 12px;
 }
-.list-group-item {
-  cursor: move;
-  transition: all 0.3s;
-  position: relative;
-  // background-color: #fff;
-  // border: 1px solid #e4e7ed;
-  // display: flex;
-  // justify-content: space-between;
-  // align-items: center;
-
-  &:hover {
-    background-color: #ecf5ff;
-    border-color: #b3d8ff;
-    color: #409eff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(64, 158, 255, 0.2);
-    .component-actions {
-      display: block;
-    }
-  }
-
-  &:active {
-    background-color: #3a8ee6;
-    border-color: #3a8ee6;
-    color: #fff;
-    transform: translateY(0);
-  }
-
-  // 拖拽时的样式
-  &.sortable-ghost {
-    opacity: 0.5;
-    background-color: #f0f9ff;
-  }
-
-  // 拖拽选中时的样式
-  &.sortable-chosen {
-    background-color: #e6f7ff;
-    border-color: #91d5ff;
-  }
-
-  .component-content {
-    flex: 1;
-    font-weight: 500;
-  }
-
-  .component-actions {
-    display: none;
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    font-size: 12px;
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0.4);
-    padding: 0 10px;
-    // margin-left: 10px;
-  }
+.page-title-input {
+  width: 200px;
 }
-
-// 手风琴组件样式
-.component-list {
+.editor-body {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px 0;
-  transition: all 0.3s;
-  &:empty::before {
-    content: "拖拽组件到这里或点击组件添加";
-    display: block;
-    text-align: center;
-    color: #999;
-    font-size: 14px;
-    line-height: 168px;
-  }
-
-  // 拖拽悬停时的样式
-  &.drag-over {
-    border-color: #409eff;
-    background-color: #ecf5ff;
-  }
-  .component-drag-area {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    width: 100%;
-    min-height: 20px;
-  }
-
-  .component-item {
-    width: calc(33.333% - 6px);
-    min-height: 80px;
-    padding: 12px 8px;
-    background-color: #f5f7fa;
-    border: 1px solid #e4e7ed;
-    border-radius: 6px;
-    cursor: move; // 修改为移动光标，表示可拖拽
-    transition: all 0.3s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    box-sizing: border-box;
-    user-select: none; // 禁止文本选择
-
-    &:hover {
-      background-color: #ecf5ff;
-      border-color: #b3d8ff;
-      color: #409eff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(64, 158, 255, 0.2);
-    }
-
-    &:active {
-      background-color: #3a8ee6;
-      border-color: #3a8ee6;
-      color: #fff;
-      transform: translateY(0);
-    }
-
-    // 拖拽时的样式
-    &.sortable-ghost {
-      opacity: 0.5;
-      transform: rotate(2deg);
-    }
-
-    // 拖拽选中时的样式
-    &.sortable-chosen {
-      background-color: #e6f7ff;
-      border-color: #91d5ff;
-    }
-
-    .component-icon {
-      width: 62px;
-      height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      margin-bottom: 6px;
-
-      i {
-        display: block;
-      }
-    }
-
-    .component-name {
-      font-size: 12px;
-      line-height: 1.2;
-      font-weight: 500;
-    }
-  }
-  
-  .component-item.selected {
-    background-color: #f0f9ff;
-    border-color: #b3d8ff;
-  }
-}
-
-// 手风琴面板间距
-:deep(.el-collapse-item__content) {
-  padding-bottom: 10px;
-}
-
-// 组件配置面板样式
-.component-config-panel {
-  padding: 15px;
-  height: calc(100vh - 160px);
-  overflow-y: auto;
-  
-  h3 {
-    margin-bottom: 15px;
-    color: #333;
-    font-size: 16px;
-  }
-  
-  .selected-component-config {
-    h4 {
-      margin-bottom: 15px;
-      color: #409eff;
-      font-size: 14px;
-    }
-    
-    .config-item {
-      margin-bottom: 15px;
-      
-      label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: 500;
-        color: #666;
-        font-size: 12px;
-      }
-      
-      span {
-        color: #333;
-        font-size: 12px;
-      }
-      
-      .prop-item, .style-item {
-        margin-bottom: 10px;
-        
-        label {
-          margin-bottom: 3px;
-          font-size: 11px;
-        }
-      }
-    }
-  }
-  
-  .no-component-selected {
-    text-align: center;
-    color: #999;
-    font-size: 14px;
-    margin-top: 50px;
-  }
-}
-
-// 组件预览样式
-.component-preview {
   flex: 1;
+  overflow: hidden;
 }
-
-// 列表项选中样式
-.list-group-item.selected {
-  background-color: #f0f9ff;
-  border-color: #b3d8ff;
+.component-panel {
+  width: 200px;
+  background: #fff;
+  border-right: 1px solid #e8e8e8;
+  display: flex;
+  flex-direction: column;
 }
-
-.no-config {
-  text-align: center;
-  color: #ccc;
+.panel-title {
+  padding: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid #e8e8e8;
+}
+.component-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+.component-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  cursor: grab;
+  transition: all 0.2s;
+}
+.component-item:hover {
+  background: #e8e8e8;
+}
+.component-item:active {
+  cursor: grabbing;
+}
+.canvas-area {
+  flex: 1;
+  background: #f0f0f0;
+  overflow-y: auto;
+  padding: 20px;
+}
+.canvas-inner {
+  max-width: 375px;
+  margin: 0 auto;
+  background: #fff;
+  min-height: 100%;
+  position: relative;
+}
+.canvas-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: #999;
+}
+.canvas-empty i {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+.canvas-component {
+  position: relative;
+  cursor: move;
+  transition: all 0.2s;
+}
+.canvas-component:hover {
+  outline: 1px dashed #409EFF;
+}
+.canvas-component.selected {
+  outline: 2px solid #409EFF;
+  box-shadow: 0 0 8px rgba(64, 158, 255, 0.3);
+}
+.canvas-component.dragging {
+  opacity: 0.5;
+  transform: scale(0.98);
+}
+.canvas-component.drag-over-top::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #409EFF;
+  border-radius: 2px;
+  z-index: 10;
+}
+.canvas-component.drag-over-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #409EFF;
+  border-radius: 2px;
+  z-index: 10;
+}
+.component-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 4px;
+}
+.component-actions i {
+  padding: 4px 8px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
   font-size: 12px;
-  padding: 10px;
+}
+.component-actions i:hover {
+  background: #f56c6c;
+}
+.props-panel {
+  width: 280px;
+  background: #fff;
+  border-left: 1px solid #e8e8e8;
+  display: flex;
+  flex-direction: column;
+}
+.props-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+.prop-item {
+  margin-bottom: 16px;
+}
+.prop-item label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #666;
+}
+.color-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.props-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+}
+.render-text {
+  padding: 8px 12px;
+  word-break: break-all;
+}
+.render-image {
+  position: relative;
+}
+.render-image img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.image-placeholder, .swiper-placeholder, .goods-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  color: #999;
+  min-height: 120px;
+}
+.image-placeholder i, .swiper-placeholder i, .goods-image-placeholder i {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.render-button {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+}
+.render-button button {
+  cursor: pointer;
+  font-size: 14px;
+}
+.render-swiper {
+  width: 100%;
+}
+.swiper-box {
+  display: flex;
+  overflow-x: auto;
+}
+.swiper-item {
+  flex-shrink: 0;
+  width: 100%;
+  height: 200px;
+}
+.swiper-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.render-goods-card {
+  padding: 8px;
+}
+.goods-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.goods-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+.goods-image-placeholder {
+  height: 160px;
+}
+.goods-info {
+  padding: 12px;
+}
+.goods-title {
+  font-size: 14px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.goods-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.price {
+  color: #f00;
+  font-size: 16px;
+  font-weight: bold;
+}
+.original-price {
+  color: #999;
+  font-size: 12px;
+  text-decoration: line-through;
+}
+.component-list::-webkit-scrollbar,
+.props-content::-webkit-scrollbar {
+  width: 6px;
+}
+.component-list::-webkit-scrollbar-thumb,
+.props-content::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 3px;
+}
+@media (max-width: 768px) {
+  .component-panel {
+    width: 160px;
+  }
+  .props-panel {
+    width: 240px;
+  }
 }
 </style>
