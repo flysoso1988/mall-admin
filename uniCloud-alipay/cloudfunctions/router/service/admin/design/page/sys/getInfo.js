@@ -22,7 +22,15 @@ module.exports = {
     res.data = await vk.baseDao.findById({
         dbName: "vk-design-page",
         id: id,
-        fieldJson: {}
+        fieldJson: {
+          title: true,
+          components: true,
+          backgroundColor: true,
+          backgroundImage: true,
+          forceLogin: true,
+          needPay: true,
+          splashAd: true,
+        }
     });
     // 业务逻辑结束-----------------------------------------------------------
     return res;
