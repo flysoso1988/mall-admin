@@ -13,8 +13,6 @@ module.exports = {
     let { uid } = data;
     let res = { code: 0, msg: 'ok' };
     // 业务逻辑开始-----------------------------------------------------------
-
-    // 这里需要把 params1 params2 params3 改成你数据库里允许用户添加的字段
     let dbName = 'vk-design-page';
     res.id = await vk.baseDao.add({
       dbName,

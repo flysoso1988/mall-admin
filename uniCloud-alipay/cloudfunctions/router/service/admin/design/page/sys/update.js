@@ -13,7 +13,7 @@ module.exports = {
         let { uid } = data;
         let res = { code: 0, msg: 'ok' };
         // 业务逻辑开始-----------------------------------------------------------
-        let { _id, title, component } = data;
+        let { _id, title,backgroundColor, backgroundImageImage, forceLogin, needPay, splashAd, components } = data;
         // 这里需要把 params1 params2 params3 改成你数据库里允许用户添加的字段
         if (vk.pubfn.isNullOne(_id)) {
             return { code: -1, msg: '参数错误' };
@@ -24,9 +24,15 @@ module.exports = {
             id: _id,
             dataJson: {
                 title,
-                component
+                backgroundColor,
+                backgroundImageImage,
+                forceLogin,
+                needPay,
+                splashAd,
+                components,
             }
         });
+        res.id = _id;
         // 业务逻辑结束-----------------------------------------------------------
         return res;
     }
