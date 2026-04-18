@@ -11,6 +11,7 @@
     <div class="editor-body">
       <ComponentPanel @drag-start="onComponentDragStart" @component-click="onComponentClick" />
       <Canvas
+        :page-data="pageData"
         :components="pageData.components"
         :selected-id="selectedComponentId"
         :dragging-index="draggingIndex"

@@ -1,8 +1,22 @@
 <template>
-  <div class="canvas-area" @dragover.prevent="$emit('drag-over')" @drop="$emit('drop')" @click="$emit('canvas-click')">
-    <div class="canvas-inner">
+  <div class="canvas-area" @dragover.prevent="$emit('drag-over')" @drop="$emit('drop')">
+    <scroll-view
+      scroll-y
+      class="canvas-inner"
+      :style="{
+        backgroundColor: pageData ? pageData.backgroundColor : '#ffffff',
+        backgroundImage: pageData && pageData.backgroundImage ? `url(${pageData.backgroundImage})` : 'none',
+      }"
+    >
+      <div class="canvas-header" @click="$emit('canvas-click')">
+        <div class="page-status">
+          <div>12:00</div>
+          <div>100%</div>
+        </div>
+        <span class="page-title">{{ pageData.title }}</span>
+      </div>
       <div
-        v-for="(comp, index) in components"
+        v-for="(comp, index) in pageData.components"
         :key="comp.id"
         class="canvas-component"
         :class="{
@@ -73,11 +87,7 @@
           <i class="el-icon-delete" @click.stop="$emit('delete', comp.id)"></i>
         </div>
       </div>
-      <div v-if="components.length === 0" class="canvas-empty">
-        <i class="el-icon-plus"></i>
-        <span>从左侧拖拽组件到此处</span>
-      </div>
-    </div>
+    </scroll-view>
   </div>
 </template>
 
@@ -85,9 +95,9 @@
   export default {
     name: 'PageCanvas',
     props: {
-      components: {
-        type: Array,
-        default: () => [],
+      pageData: {
+        type: Object,
+        default: null,
       },
       selectedId: {
         type: String,
@@ -115,45 +125,53 @@
 <style lang="scss" scoped>
   .canvas-area {
     flex: 1;
-    background: #f5f5f5;
+    background: #f8f8f8;
     overflow-y: auto;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+  }
+  .canvas-header {
+    padding: 10px 0;
+    text-align: center;
+    cursor: pointer;
+    background-color: #3772E8;
+    color: #fff;
+    height: 68px;
+    .page-status {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      font-size: 14px;
+    }
+    .page-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      font-size: 16px;
+    }
   }
   .canvas-inner {
-    background: #fff;
     width: 375px;
     height: 812px;
-  }
-  .canvas-empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 400px;
-    color: #999;
-    font-size: 14px;
-    i {
-      font-size: 48px;
-      margin-bottom: 12px;
-    }
   }
   .canvas-component {
     position: relative;
     cursor: move;
-    transition: all 0.2s;
+    border: 1px solid transparent;
   }
-
   .canvas-component:hover,
   .canvas-component.selected {
-    outline: 1px solid #409eff;
+    border: 1px dashed #409eff;
     box-shadow: 0 0 8px rgba(64, 158, 255, 0.3);
   }
-  .canvas-component.dragging {
-    opacity: 0.5;
-    transform: scale(0.98);
-  }
+  // .canvas-component.dragging {
+  //   opacity: 0.5;
+  //   transform: scale(0.98);
+  // }
   .canvas-component.drag-over-top::before {
     content: '';
     position: absolute;
@@ -175,6 +193,23 @@
     background: #409eff;
     border-radius: 2px;
     z-index: 10;
+  }
+  .component-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: #f56c6c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    i {
+      font-size: 14px;
+    }
   }
   .render-text {
     word-break: break-all;
@@ -285,23 +320,6 @@
       color: #999;
       font-size: 12px;
       text-decoration: line-through;
-    }
-  }
-  .component-actions {
-    position: absolute;
-    top: -12px;
-    right: -12px;
-    width: 24px;
-    height: 24px;
-    background: #f56c6c;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    cursor: pointer;
-    i {
-      font-size: 14px;
     }
   }
 </style>
