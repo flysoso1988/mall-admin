@@ -9,10 +9,10 @@
       </div>
     </div>
     <div class="editor-body">
-      <ComponentPanel @drag-start="onComponentDragStart" @component-click="onComponentClick" />
+      <ComponentPanel @drag-start="onComponentDragStart" @component-click="onComponentClick" @update:basicComponents="onBasicComponentsUpdate" />
       <Canvas
         :page-data="pageData"
-        :components="pageData.components"
+        :component-defs="basicComponents"
         :selected-id="selectedComponentId"
         :dragging-index="draggingIndex"
         :drop-target-index="dropTargetIndex"
@@ -58,80 +58,7 @@
           backgroundColor: '#f5f5f9',
           components: [],
         },
-        basicComponents: [
-          {
-            type: 'text',
-            label: '文本',
-            icon: 'el-icon-document',
-            defaultProps: { content: '请输入文本', fontSize: 14, color: '#333333', textAlign: 'left', bold: false },
-            propsConfig: [
-              { key: 'content', label: '文本内容', type: 'textarea' },
-              { key: 'fontSize', label: '字体大小', type: 'number' },
-              { key: 'color', label: '文字颜色', type: 'color' },
-              {
-                key: 'textAlign',
-                label: '对齐方式',
-                type: 'select',
-                options: [
-                  { label: '左对齐', value: 'left' },
-                  { label: '居中', value: 'center' },
-                  { label: '右对齐', value: 'right' },
-                ],
-              },
-              { key: 'bold', label: '加粗', type: 'switch' },
-            ],
-          },
-          {
-            type: 'image',
-            label: '图片',
-            icon: 'el-icon-picture',
-            defaultProps: { src: '', width: '100%', height: '200px', borderRadius: '0' },
-            propsConfig: [
-              { key: 'src', label: '图片地址', type: 'text' },
-              { key: 'width', label: '宽度', type: 'text' },
-              { key: 'height', label: '高度', type: 'text' },
-              { key: 'borderRadius', label: '圆角', type: 'text' },
-            ],
-          },
-          {
-            type: 'button',
-            label: '按钮',
-            icon: 'el-icon-circle-plus',
-            defaultProps: { text: '按钮', bgColor: '#409EFF', textColor: '#ffffff', width: '120px', height: '40px', borderRadius: '4px' },
-            propsConfig: [
-              { key: 'text', label: '按钮文字', type: 'text' },
-              { key: 'bgColor', label: '背景颜色', type: 'color' },
-              { key: 'textColor', label: '文字颜色', type: 'color' },
-              { key: 'width', label: '宽度', type: 'text' },
-              { key: 'height', label: '高度', type: 'text' },
-              { key: 'borderRadius', label: '圆角', type: 'text' },
-            ],
-          },
-          {
-            type: 'swiper',
-            label: '轮播',
-            icon: 'el-icon-picture-outline',
-            defaultProps: { images: [], autoplay: true, interval: 3000, indicatorDots: true },
-            propsConfig: [
-              { key: 'images', label: '图片列表(JSON)', type: 'array' },
-              { key: 'autoplay', label: '自动播放', type: 'switch' },
-              { key: 'interval', label: '间隔时间(ms)', type: 'number' },
-              { key: 'indicatorDots', label: '显示指示器', type: 'switch' },
-            ],
-          },
-          {
-            type: 'goodsCard',
-            label: '商品卡片',
-            icon: 'el-icon-goods',
-            defaultProps: { image: '', title: '商品标题', price: 0, originalPrice: 0 },
-            propsConfig: [
-              { key: 'image', label: '商品图片', type: 'text' },
-              { key: 'title', label: '商品标题', type: 'text' },
-              { key: 'price', label: '现价', type: 'number' },
-              { key: 'originalPrice', label: '原价', type: 'number' },
-            ],
-          },
-        ],
+        basicComponents: [],
         selectedComponentId: null,
         selectedType: 'page',
         draggingComponent: null,
@@ -209,6 +136,9 @@
       },
       onComponentClick(comp) {
         that.addComponent(comp);
+      },
+      onBasicComponentsUpdate(components) {
+        that.basicComponents = components;
       },
       onCanvasDragOver() {},
       onCanvasDrop() {
@@ -292,7 +222,7 @@
   .page-editor {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 60px);
+    height: calc(100vh - 70px);
     background: #f5f5f5;
   }
   .editor-header {

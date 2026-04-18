@@ -47,6 +47,18 @@ export default {
             { key: 'textAlign', label: '对齐方式', type: 'select', options: [{ label: '左对齐', value: 'left' }, { label: '居中', value: 'center' }, { label: '右对齐', value: 'right' }] },
             { key: 'bold', label: '加粗', type: 'switch' },
           ],
+          render(h, props, { selected, onSelect }) {
+            return h('div', {
+              class: ['canvas-render', { selected }],
+              style: {
+                fontSize: props.fontSize + 'px',
+                color: props.color,
+                textAlign: props.textAlign,
+                fontWeight: props.bold ? 'bold' : 'normal',
+              },
+              on: { click: onSelect },
+            }, props.content);
+          },
         },
         {
           type: 'image',
@@ -59,6 +71,19 @@ export default {
             { key: 'height', label: '高度', type: 'text' },
             { key: 'borderRadius', label: '圆角', type: 'text' },
           ],
+          render(h, props, { selected, onSelect }) {
+            if (props.src) {
+              return h('div', {
+                class: ['canvas-render', { selected }],
+                style: { width: props.width, height: props.height, borderRadius: props.borderRadius, overflow: 'hidden' },
+                on: { click: onSelect },
+              }, [h('img', { attrs: { src: props.src }, style: { width: '100%', height: '100%', display: 'block' } })]);
+            }
+            return h('div', {
+              class: ['canvas-render', 'image-placeholder', { selected }],
+              on: { click: onSelect },
+            }, [h('i', { class: 'el-icon-picture' }), h('span', '暂无图片')]);
+          },
         },
         {
           type: 'button',
@@ -73,6 +98,22 @@ export default {
             { key: 'height', label: '高度', type: 'text' },
             { key: 'borderRadius', label: '圆角', type: 'text' },
           ],
+          render(h, props, { selected, onSelect }) {
+            return h('div', {
+              class: ['canvas-render', { selected }],
+              on: { click: onSelect },
+            }, [h('button', {
+              style: {
+                width: props.width,
+                height: props.height,
+                backgroundColor: props.bgColor,
+                color: props.textColor,
+                borderRadius: props.borderRadius,
+                border: 'none',
+                cursor: 'pointer',
+              },
+            }, props.text)]);
+          },
         },
         {
           type: 'swiper',
@@ -85,6 +126,18 @@ export default {
             { key: 'interval', label: '间隔时间(ms)', type: 'number' },
             { key: 'indicatorDots', label: '显示指示器', type: 'switch' },
           ],
+          render(h, props, { selected, onSelect }) {
+            if (props.images && props.images.length > 0) {
+              return h('div', {
+                class: ['canvas-render', 'swiper-box', { selected }],
+                on: { click: onSelect },
+              }, props.images.map(img => h('div', { class: 'swiper-item' }, [h('img', { attrs: { src: img.src } })])));
+            }
+            return h('div', {
+              class: ['canvas-render', 'swiper-placeholder', { selected }],
+              on: { click: onSelect },
+            }, [h('i', { class: 'el-icon-picture-outline' }), h('span', '请添加轮播图片')]);
+          },
         },
         {
           type: 'goodsCard',
@@ -97,6 +150,21 @@ export default {
             { key: 'price', label: '现价', type: 'number' },
             { key: 'originalPrice', label: '原价', type: 'number' },
           ],
+          render(h, props, { selected, onSelect }) {
+            return h('div', {
+              class: ['canvas-render', 'goods-card', { selected }],
+              on: { click: onSelect },
+            }, [
+              props.image ? h('img', { class: 'goods-image', attrs: { src: props.image } }) : h('div', { class: 'goods-image-placeholder' }, [h('i', { class: 'el-icon-goods' })]),
+              h('div', { class: 'goods-info' }, [
+                h('div', { class: 'goods-title' }, props.title),
+                h('div', { class: 'goods-price' }, [
+                  h('span', { class: 'price' }, '￥' + props.price),
+                  props.originalPrice > 0 ? h('span', { class: 'original-price' }, '￥' + props.originalPrice) : null,
+                ]),
+              ]),
+            ]);
+          },
         },
       ],
     };
@@ -120,6 +188,9 @@ export default {
     onComponentClick(comp) {
       this.$emit('component-click', comp);
     },
+  },
+  mounted() {
+    this.$emit('update:basicComponents', this.basicComponents);
   },
 };
 </script>

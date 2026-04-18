@@ -1,7 +1,6 @@
 <template>
   <div class="canvas-area" @dragover.prevent="$emit('drag-over')" @drop="$emit('drop')">
-    <scroll-view
-      scroll-y
+    <div
       class="canvas-inner"
       :style="{
         backgroundColor: pageData ? pageData.backgroundColor : '#ffffff',
@@ -15,79 +14,31 @@
         </div>
         <span class="page-title">{{ pageData.title }}</span>
       </div>
-      <div
-        v-for="(comp, index) in pageData.components"
-        :key="comp.id"
-        class="canvas-component"
-        :class="{
-          selected: selectedId === comp.id,
-          dragging: draggingIndex === index,
-          'drag-over-top': dropTargetIndex === index && draggingIndex > index,
-          'drag-over-bottom': dropTargetIndex === index && draggingIndex < index,
-        }"
-        draggable="true"
-        @dragstart="$emit('component-drag-start', $event, index)"
-        @dragover.prevent="$emit('component-drag-over', $event, index)"
-        @drop.prevent="$emit('component-drop', $event, index)"
-        @dragend="$emit('component-drag-end')"
-        @click.stop="$emit('select', comp)"
-      >
+      <scroll-view scroll-y style="width: 375px; height: calc(812px - 78px)">
         <div
-          v-if="comp.type === 'text'"
-          class="render-text"
-          :style="{ fontSize: comp.props.fontSize + 'px', color: comp.props.color, textAlign: comp.props.textAlign, fontWeight: comp.props.bold ? 'bold' : 'normal' }"
+          v-for="(comp, index) in pageData.components"
+          :key="comp.id"
+          class="canvas-component"
+          :class="{
+            selected: selectedId === comp.id,
+            dragging: draggingIndex === index,
+            'drag-over-top': dropTargetIndex === index && draggingIndex > index,
+            'drag-over-bottom': dropTargetIndex === index && draggingIndex < index,
+          }"
+          draggable="true"
+          @dragstart="$emit('component-drag-start', $event, index)"
+          @dragover.prevent="$emit('component-drag-over', $event, index)"
+          @drop.prevent="$emit('component-drop', $event, index)"
+          @dragend="$emit('component-drag-end')"
+          @click.stop="$emit('select', comp)"
         >
-          {{ comp.props.content }}
-        </div>
-        <div v-else-if="comp.type === 'image'" class="render-image">
-          <img
-            v-if="comp.props.src"
-            :src="comp.props.src"
-            :style="{ width: comp.props.width, height: comp.props.height, borderRadius: comp.props.borderRadius }"
-            @error="onImageError($event)"
-          />
-          <div v-if="!comp.props.src" class="image-placeholder"><i class="el-icon-picture"></i><span>暂无图片</span></div>
-        </div>
-        <div v-else-if="comp.type === 'button'" class="render-button">
-          <button
-            :style="{
-              width: comp.props.width,
-              height: comp.props.height,
-              backgroundColor: comp.props.bgColor,
-              color: comp.props.textColor,
-              borderRadius: comp.props.borderRadius,
-              border: 'none',
-            }"
-          >
-            {{ comp.props.text }}
-          </button>
-        </div>
-        <div v-else-if="comp.type === 'swiper'" class="render-swiper">
-          <div v-if="comp.props.images && comp.props.images.length > 0" class="swiper-box">
-            <div v-for="(img, idx) in comp.props.images" :key="idx" class="swiper-item">
-              <img :src="img.src" />
-            </div>
-          </div>
-          <div v-else class="swiper-placeholder"><i class="el-icon-picture-outline"></i><span>请添加轮播图片</span></div>
-        </div>
-        <div v-else-if="comp.type === 'goodsCard'" class="render-goods-card">
-          <div class="goods-card">
-            <img v-if="comp.props.image" :src="comp.props.image" class="goods-image" @error="onImageError($event)" />
-            <div v-if="!comp.props.image" class="goods-image-placeholder"><i class="el-icon-goods"></i></div>
-            <div class="goods-info">
-              <div class="goods-title">{{ comp.props.title }}</div>
-              <div class="goods-price">
-                <span class="price">￥{{ comp.props.price }}</span>
-                <span v-if="comp.props.originalPrice > 0" class="original-price">￥{{ comp.props.originalPrice }}</span>
-              </div>
-            </div>
+          <component :is="getComponentRender(comp, index)" />
+          <div v-if="selectedId === comp.id" class="component-actions">
+            <i class="el-icon-delete" @click.stop="$emit('delete', comp.id)"></i>
           </div>
         </div>
-        <div v-if="selectedId === comp.id" class="component-actions">
-          <i class="el-icon-delete" @click.stop="$emit('delete', comp.id)"></i>
-        </div>
-      </div>
-    </scroll-view>
+      </scroll-view>
+    </div>
   </div>
 </template>
 
@@ -98,6 +49,10 @@
       pageData: {
         type: Object,
         default: null,
+      },
+      componentDefs: {
+        type: Array,
+        default: () => [],
       },
       selectedId: {
         type: String,
@@ -112,7 +67,35 @@
         default: -1,
       },
     },
+    computed: {
+      componentDefMap() {
+        const map = {};
+        (this.componentDefs || []).forEach((def) => {
+          map[def.type] = def;
+        });
+        return map;
+      },
+    },
     methods: {
+      getComponentDef(type) {
+        return this.componentDefMap[type] || {};
+      },
+      getComponentRender(comp, index) {
+        const def = this.getComponentDef(comp.type);
+        if (!def || !def.render) return 'div';
+        const self = this;
+        return {
+          render(h) {
+            return def.render(h, comp.props, {
+              selected: self.selectedId === comp.id,
+              component: comp,
+              index,
+              onSelect: () => self.$emit('select', comp),
+              onDelete: () => self.$emit('delete', comp.id),
+            });
+          },
+        };
+      },
       onImageError(event) {
         event.target.style.display = 'none';
         const placeholder = event.target.parentElement.querySelector('.image-placeholder, .goods-image-placeholder');
@@ -132,19 +115,18 @@
     justify-content: center;
   }
   .canvas-header {
-    padding: 10px 0;
     text-align: center;
     cursor: pointer;
-    background-color: #3772E8;
+    background-color: #3772e8;
     color: #fff;
-    height: 68px;
     .page-status {
-      height: 24px;
+      height: 34px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 30px;
       font-size: 14px;
+      box-sizing: border-box;
     }
     .page-title {
       display: flex;
@@ -168,10 +150,6 @@
     border: 1px dashed #409eff;
     box-shadow: 0 0 8px rgba(64, 158, 255, 0.3);
   }
-  // .canvas-component.dragging {
-  //   opacity: 0.5;
-  //   transform: scale(0.98);
-  // }
   .canvas-component.drag-over-top::before {
     content: '';
     position: absolute;
@@ -211,15 +189,14 @@
       font-size: 14px;
     }
   }
-  .render-text {
-    word-break: break-all;
+  .canvas-render {
+    width: 100%;
+    min-height: 40px;
   }
-  .render-image {
-    img {
-      display: block;
-      max-width: 100%;
-    }
-  }
+  // .canvas-render.selected {
+  //   outline: 2px solid #409eff;
+  //   outline-offset: 2px;
+  // }
   .image-placeholder {
     display: flex;
     flex-direction: column;
@@ -231,25 +208,6 @@
     i {
       font-size: 32px;
       margin-bottom: 8px;
-    }
-  }
-  .render-button {
-    button {
-      cursor: pointer;
-    }
-  }
-  .render-swiper {
-    .swiper-box {
-      display: flex;
-      overflow-x: auto;
-      gap: 8px;
-    }
-    .swiper-item {
-      flex-shrink: 0;
-      img {
-        height: 150px;
-        display: block;
-      }
     }
   }
   .swiper-placeholder {
@@ -265,14 +223,10 @@
       margin-bottom: 8px;
     }
   }
-  .render-goods-card {
-    .goods-card {
-      display: flex;
-      gap: 12px;
-      padding: 12px;
-      background: #f5f5f5;
-      border-radius: 8px;
-    }
+  .goods-card {
+    display: flex;
+    background: #fff;
+    padding: 10px;
     .goods-image {
       width: 80px;
       height: 80px;
@@ -285,41 +239,36 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #e8e8e8;
+      background: #f5f5f5;
       border-radius: 4px;
-      color: #999;
-      font-size: 24px;
+      i {
+        font-size: 24px;
+        color: #999;
+      }
     }
     .goods-info {
       flex: 1;
+      margin-left: 10px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-    }
-    .goods-title {
-      font-size: 14px;
-      color: #333;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-    }
-    .goods-price {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .price {
-      color: #f00;
-      font-size: 16px;
-      font-weight: bold;
-    }
-    .original-price {
-      color: #999;
-      font-size: 12px;
-      text-decoration: line-through;
+      justify-content: space-between;
+      .goods-title {
+        font-size: 14px;
+        color: #333;
+      }
+      .goods-price {
+        .price {
+          color: #f56c6c;
+          font-size: 16px;
+          font-weight: bold;
+        }
+        .original-price {
+          color: #999;
+          font-size: 12px;
+          text-decoration: line-through;
+          margin-left: 4px;
+        }
+      }
     }
   }
 </style>
