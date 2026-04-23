@@ -32,7 +32,13 @@
           @dragend="$emit('component-drag-end')"
           @click.stop="$emit('select', comp)"
         >
-          <component :is="getComponentRender(comp, index)" />
+          <SchemaRenderer
+            v-if="getComponentDef(comp.type) && getComponentSchema(comp.type)"
+            :schema="getComponentSchema(comp.type)"
+            :props="comp.props"
+            :is-dynamic="getComponentDef(comp.type).isDynamic"
+            :fetch-fn="fetchData"
+          />
           <div v-if="selectedId === comp.id" class="component-actions">
             <i class="el-icon-delete" @click.stop="$emit('delete', comp.id)"></i>
           </div>
@@ -43,232 +49,241 @@
 </template>
 
 <script>
-  export default {
-    name: 'PageCanvas',
-    props: {
-      pageData: {
-        type: Object,
-        default: null,
-      },
-      componentDefs: {
-        type: Array,
-        default: () => [],
-      },
-      selectedId: {
-        type: String,
-        default: null,
-      },
-      draggingIndex: {
-        type: Number,
-        default: -1,
-      },
-      dropTargetIndex: {
-        type: Number,
-        default: -1,
-      },
+import SchemaRenderer from './SchemaRenderer.vue';
+
+export default {
+  name: 'PageCanvas',
+  components: {
+    SchemaRenderer,
+  },
+  props: {
+    pageData: {
+      type: Object,
+      default: null,
     },
-    computed: {
-      componentDefMap() {
-        const map = {};
-        (this.componentDefs || []).forEach((def) => {
-          map[def.type] = def;
-        });
-        return map;
-      },
+    componentDefs: {
+      type: Array,
+      default: () => [],
     },
-    methods: {
-      getComponentDef(type) {
-        return this.componentDefMap[type] || {};
-      },
-      getComponentRender(comp, index) {
-        const def = this.getComponentDef(comp.type);
-        if (!def || !def.render) return 'div';
-        const self = this;
-        return {
-          render(h) {
-            return def.render(h, comp.props, {
-              selected: self.selectedId === comp.id,
-              component: comp,
-              index,
-              onSelect: () => self.$emit('select', comp),
-              onDelete: () => self.$emit('delete', comp.id),
-            });
-          },
-        };
-      },
-      onImageError(event) {
-        event.target.style.display = 'none';
-        const placeholder = event.target.parentElement.querySelector('.image-placeholder, .goods-image-placeholder');
-        if (placeholder) placeholder.style.display = 'flex';
-      },
+    selectedId: {
+      type: String,
+      default: null,
     },
-  };
+    draggingIndex: {
+      type: Number,
+      default: -1,
+    },
+    dropTargetIndex: {
+      type: Number,
+      default: -1,
+    },
+  },
+  computed: {
+    componentDefMap() {
+      const map = {};
+      (this.componentDefs || []).forEach((def) => {
+        map[def.type] = def;
+      });
+      return map;
+    },
+  },
+  methods: {
+    getComponentDef(type) {
+      return this.componentDefMap[type] || null;
+    },
+    getComponentSchema(type) {
+      const def = this.getComponentDef(type);
+      if (!def) return null;
+      const schema = def.schema;
+      if (def.isDynamic) {
+        return schema;
+      }
+      return schema;
+    },
+    async fetchData(api, params) {
+      try {
+        const res = await vk.callFunction({ url: api, data: params });
+        return res;
+      } catch (e) {
+        console.error('Fetch error:', e);
+        return {};
+      }
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
-  .canvas-area {
-    flex: 1;
-    background: #f8f8f8;
-    overflow-y: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .canvas-header {
-    text-align: center;
-    cursor: pointer;
-    background-color: #3772e8;
-    color: #fff;
-    .page-status {
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 30px;
-      font-size: 14px;
-      box-sizing: border-box;
-    }
-    .page-title {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 44px;
-      font-size: 16px;
-    }
-  }
-  .canvas-inner {
-    width: 375px;
-    height: 812px;
-  }
-  .canvas-component {
-    position: relative;
-    cursor: move;
-    border: 1px solid transparent;
-  }
-  .canvas-component:hover,
-  .canvas-component.selected {
-    border: 1px dashed #409eff;
-    box-shadow: 0 0 8px rgba(64, 158, 255, 0.3);
-  }
-  .canvas-component.drag-over-top::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: #409eff;
-    border-radius: 2px;
-    z-index: 10;
-  }
-  .canvas-component.drag-over-bottom::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: #409eff;
-    border-radius: 2px;
-    z-index: 10;
-  }
-  .component-actions {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 24px;
+.canvas-area {
+  flex: 1;
+  background: #f8f8f8;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.canvas-header {
+  text-align: center;
+  cursor: pointer;
+  background-color: #3772e8;
+  color: #fff;
+  height: 68px;
+  .page-status {
     height: 24px;
-    background: #f56c6c;
-    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    font-size: 14px;
+  }
+  .page-title {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    cursor: pointer;
+    height: 44px;
+    font-size: 16px;
+  }
+}
+.canvas-inner {
+  width: 375px;
+  height: 812px;
+}
+.canvas-component {
+  position: relative;
+  cursor: move;
+  border: 1px solid transparent;
+}
+.canvas-component:hover,
+.canvas-component.selected {
+  border: 1px dashed #409eff;
+  box-shadow: 0 0 8px rgba(64, 158, 255, 0.3);
+}
+.canvas-component.drag-over-top::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #409eff;
+  border-radius: 2px;
+  z-index: 10;
+}
+.canvas-component.drag-over-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #409eff;
+  border-radius: 2px;
+  z-index: 10;
+}
+.component-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: #f56c6c;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  i {
+    font-size: 14px;
+  }
+}
+.canvas-render {
+  width: 100%;
+  min-height: 40px;
+}
+.canvas-render.selected {
+  outline: 2px solid #409eff;
+  outline-offset: 2px;
+}
+.image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  background: #f5f5f5;
+  color: #999;
+  i {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+}
+.swiper-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  background: #f5f5f5;
+  color: #999;
+  i {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+}
+.goods-card {
+  display: flex;
+  background: #fff;
+  padding: 10px;
+  .goods-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .goods-image-placeholder {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    border-radius: 4px;
     i {
+      font-size: 24px;
+      color: #999;
+    }
+  }
+  .goods-info {
+    flex: 1;
+    margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    .goods-title {
       font-size: 14px;
+      color: #333;
     }
-  }
-  .canvas-render {
-    width: 100%;
-    min-height: 40px;
-  }
-  // .canvas-render.selected {
-  //   outline: 2px solid #409eff;
-  //   outline-offset: 2px;
-  // }
-  .image-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 120px;
-    background: #f5f5f5;
-    color: #999;
-    i {
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-  }
-  .swiper-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 150px;
-    background: #f5f5f5;
-    color: #999;
-    i {
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-  }
-  .goods-card {
-    display: flex;
-    background: #fff;
-    padding: 10px;
-    .goods-image {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-    .goods-image-placeholder {
-      width: 80px;
-      height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f5f5f5;
-      border-radius: 4px;
-      i {
-        font-size: 24px;
+    .goods-price {
+      .price {
+        color: #f56c6c;
+        font-size: 16px;
+        font-weight: bold;
+      }
+      .original-price {
         color: #999;
-      }
-    }
-    .goods-info {
-      flex: 1;
-      margin-left: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      .goods-title {
-        font-size: 14px;
-        color: #333;
-      }
-      .goods-price {
-        .price {
-          color: #f56c6c;
-          font-size: 16px;
-          font-weight: bold;
-        }
-        .original-price {
-          color: #999;
-          font-size: 12px;
-          text-decoration: line-through;
-          margin-left: 4px;
-        }
+        font-size: 12px;
+        text-decoration: line-through;
+        margin-left: 4px;
       }
     }
   }
+}
+.goods-list {
+  .goods-item {
+    display: inline-block;
+    padding: 5px;
+    box-sizing: border-box;
+  }
+}
 </style>
