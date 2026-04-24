@@ -258,11 +258,11 @@
               { key: 'status', title: '状态', type: 'switch', activeValue: 1, inactiveValue: 0 },
             ],
             rules: {
-              type: [
+              key: [
                 { required: true, message: '组件标识不能为空', trigger: 'blur' },
                 { validator: vk.pubfn.validator('english'), message: '组件标识只能输入英文', trigger: 'blur' },
               ],
-              label: [{ required: true, message: '组件名称不能为空', trigger: 'blur' }],
+              name: [{ required: true, message: '组件名称不能为空', trigger: 'blur' }],
               category: [{ required: true, message: '组件分类不能为空', trigger: 'change' }],
               schema: [{ required: true, message: '渲染Schema不能为空', trigger: 'blur' }],
             },

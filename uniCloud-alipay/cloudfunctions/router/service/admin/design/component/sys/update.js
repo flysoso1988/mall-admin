@@ -10,41 +10,32 @@ module.exports = {
   main: async (event) => {
     let { data = {}, userInfo, util, filterResponse, originalParam } = event;
     let { customUtil, uniID, config, pubFun, vk, db, _ } = util;
-    let { _id, key, name, type, icon, template, style, props, sort = 100, status = 1 } = data;
+    let { _id, key, name, icon, category, isDynamic, props, schema, sort = 0, status = 1 } = data;
     let res = { code: 0, msg: "更新成功" };
-    // 业务逻辑开始-----------------------------------------------------------
 
+    // 验证规则开始 -----------------------------------------------------------
     const formRules = require("../util/formRules.js");
     let formRulesRes = await formRules.update(event);
     if (formRulesRes.code !== 0) {
       // 表单验证未通过
       return formRulesRes;
     }
+    // 表单验证通过，下面写自己的业务逻辑
 
+    // 业务逻辑开始-----------------------------------------------------------
     const dbName = "vk-design-components";
 
-    // 检查组件名称是否重复(排除自己)
-    const count = await vk.baseDao.count({
-      dbName,
-      whereJson: _.and([{ _id: _.neq(_id) }, _.or([{ key: key }, { name: name }])]),
-    });
-
-    if (count > 0) {
-      return { code: -1, msg: "组件标识或名称已存在" };
-    }
-
-    // 更新组件
     const updateCount = await vk.baseDao.updateById({
       dbName,
       id: _id,
       dataJson: {
         key,
         name,
-        type,
         icon,
-        template,
-        style,
+        category,
+        isDynamic,
         props,
+        schema,
         sort,
         status,
       },

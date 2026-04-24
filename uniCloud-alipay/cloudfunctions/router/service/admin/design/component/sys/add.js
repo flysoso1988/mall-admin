@@ -10,9 +10,8 @@ module.exports = {
   main: async (event) => {
     let { data = {}, userInfo, util, filterResponse, originalParam } = event;
     let { customUtil, uniID, config, pubFun, vk, db, _ } = util;
-    let { key, name, type, icon, template, style, config: componentConfig, defaultProps, props, sort = 0, status = 1 } = data;
+    let { key, name, icon, category, isDynamic, props, schema, sort = 0, status = 1 } = data;
     let res = { code: 0, msg: "添加成功" };
-    // 业务逻辑开始-----------------------------------------------------------
 
     // 验证规则开始 -----------------------------------------------------------
     const formRules = require("../util/formRules.js");
@@ -23,16 +22,18 @@ module.exports = {
     }
     // 表单验证通过，下面写自己的业务逻辑
 
-    // 检查组件是否重复
+    // 业务逻辑开始-----------------------------------------------------------
+
     const dbName = "vk-design-components";
 
+    // 检查组件是否重复
     const count = await vk.baseDao.count({
       dbName,
-      whereJson: _.or([{ key: key }, { name: name }]),
+      whereJson: { key: key },
     });
 
     if (count > 0) {
-      return { code: -1, msg: "组件标识或名称已存在" };
+      return { code: -1, msg: "组件标识已存在" };
     }
 
     // 添加组件
@@ -41,13 +42,11 @@ module.exports = {
       dataJson: {
         key,
         name,
-        type,
         icon,
-        template,
-        style,
-        config: componentConfig,
-        defaultProps,
-        props, // 保持向后兼容
+        category,
+        isDynamic,
+        props,
+        schema,
         sort,
         status,
       },
