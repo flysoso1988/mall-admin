@@ -120,7 +120,7 @@
             }));
             const defaultProps = {};
             (comp.props || []).forEach((prop) => {
-              defaultProps[prop.key] = prop.value;
+              defaultProps[prop.key] = that.parsePropValue(prop.value, prop.type);
             });
             return {
               type: comp.key,
@@ -137,6 +137,17 @@
           console.error('加载组件列表失败:', e);
           that.componentDefs = [];
         }
+      },
+      parsePropValue(value, type) {
+        if (value === undefined || value === null || value === '') return value;
+        if (type === 'switch') {
+          return value === true || value === 'true';
+        }
+        if (type === 'number' || type === 'slider') {
+          const num = Number(value);
+          return isNaN(num) ? value : num;
+        }
+        return value;
       },
       savePage() {
         const url = that.pageData._id ? 'admin/design/page/sys/update' : 'admin/design/page/sys/add';
