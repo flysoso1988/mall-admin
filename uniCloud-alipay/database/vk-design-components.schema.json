@@ -1,6 +1,6 @@
 {
   "bsonType": "object",
-  "required": ["key", "name", "type"],
+  "required": ["key", "name", "category"],
   "properties": {
     "_id": {
       "description": "ID，系统自动生成"
@@ -17,52 +17,32 @@
       "label": "组件名称",
       "maxLength": 50
     },
-    "type": {
+    "category": {
       "bsonType": "string",
-      "description": "组件类型",
-      "label": "组件类型",
-      "enum": ["基础组件", "布局组件", "营销组件", "展示组件", "表单组件", "媒体组件"]
+      "description": "组件分类",
+      "label": "组件分类",
+      "enum": ["basic", "layout", "marketing", "display", "form", "media", "product"]
     },
     "icon": {
       "bsonType": "string",
-      "description": "组件图标URL",
+      "description": "组件图标",
       "label": "组件图标"
     },
-    "preview_image": {
-      "bsonType": "string",
-      "description": "组件预览图URL",
-      "label": "组件预览图"
+    "isDynamic": {
+      "bsonType": "bool",
+      "description": "是否动态组件",
+      "label": "动态组件",
+      "default": false
     },
-    "description": {
-      "bsonType": "string",
-      "description": "组件描述",
-      "label": "组件描述",
-      "maxLength": 500
+    "props": {
+      "bsonType": "array",
+      "description": "属性配置JSON",
+      "label": "属性配置"
     },
-    "template": {
-      "bsonType": "string",
-      "description": "组件模板代码",
-      "label": "组件模板"
-    },
-    "script": {
-      "bsonType": "string",
-      "description": "组件脚本代码",
-      "label": "组件脚本"
-    },
-    "style": {
-      "bsonType": "string",
-      "description": "组件样式代码",
-      "label": "组件样式"
-    },
-    "config": {
-      "bsonType": "string",
-      "description": "组件配置定义JSON",
-      "label": "组件配置定义"
-    },
-    "defaultProps": {
-      "bsonType": "string",
-      "description": "默认属性值JSON",
-      "label": "默认属性值"
+    "schema": {
+      "bsonType": "object",
+      "description": "渲染Schema JSON",
+      "label": "渲染Schema"
     },
     "sort": {
       "bsonType": "int",
@@ -83,11 +63,6 @@
       "bsonType": "timestamp",
       "description": "创建时间",
       "label": "创建时间"
-    },
-    "_update_time": {
-      "bsonType": "timestamp",
-      "description": "更新时间",
-      "label": "更新时间"
     }
   }
-} 
+}

@@ -1,138 +1,497 @@
 [
   {
-    "_id": "component_text_001",
-    "key": "text-display",
-    "name": "文本组件",
-    "type": "基础组件",
-    "icon": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "preview_image": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "description": "用于展示文本内容的基础组件，支持富文本编辑和样式自定义",
-    "template": "<div class=\"text-display\" :style=\"textStyle\">{{ text }}</div>",
-    "script": "export default {\n  name: 'TextDisplay',\n  props: {\n    text: {\n      type: String,\n      default: '请输入文本'\n    },\n    fontSize: {\n      type: Number,\n      default: 14\n    },\n    color: {\n      type: String,\n      default: '#333'\n    },\n    textAlign: {\n      type: String,\n      default: 'left'\n    }\n  },\n  computed: {\n    textStyle() {\n      return {\n        fontSize: this.fontSize + 'px',\n        color: this.color,\n        textAlign: this.textAlign\n      }\n    }\n  }\n}",
-    "style": ".text-display {\n  padding: 10px;\n  margin: 0;\n  word-wrap: break-word;\n}",
-    "config": "{\"type\":\"text\",\"props\":{\"text\":\"请输入文本\",\"fontSize\":14,\"color\":\"#333\",\"textAlign\":\"left\",\"lineHeight\":1.5},\"style\":{\"padding\":\"10px\",\"margin\":\"0\"}}",
-    "sort": 1,
-    "status": 1,
-    "_add_time": 1647849600000,
-    "_update_time": 1647849600000
+    "_add_time": 1776996390315,
+    "_add_time_str": "2026-04-24 10:06:30",
+    "category": "basic",
+    "icon": "https://env-00jxhkg5oec5.normal.cloudstatic.cn/2025/12/04/08066085-75343949-notice.png",
+    "isDynamic": false,
+    "key": "notice",
+    "name": "公告",
+    "props": [
+      {
+        "_index": "jktwu59ab49xorg0c6wt7m3ug",
+        "key": "showimg",
+        "name": "公告图标",
+        "options": [
+          {
+            "_index": "zewq7y0tele8rao90dv8ot5tf",
+            "label": "不显示",
+            "value": "0"
+          },
+          {
+            "_index": "y1xqoddhmajwr74sorfyxgkx3",
+            "label": "显示",
+            "value": "1"
+          }
+        ],
+        "type": "radio",
+        "value": "0"
+      },
+      {
+        "_index": "p1m654c4vyfdzmmo3spd19851",
+        "key": "img",
+        "name": "选择图标",
+        "options": [],
+        "rule": "showimg==1",
+        "type": "image"
+      },
+      {
+        "_index": "lpgob93smtasdgkxotipp24ni",
+        "key": "showicon",
+        "name": "小图标",
+        "options": [
+          {
+            "_index": "k3wx22scn8pa6wlbpz5nx44ay",
+            "label": "不显示",
+            "value": "0"
+          },
+          {
+            "_index": "vvk23porjairnd1rbz86jdgvy",
+            "label": "显示",
+            "value": "1"
+          }
+        ],
+        "type": "radio",
+        "value": "1"
+      },
+      {
+        "_index": "lmtzvo48iov9jn8bduow6c8bf",
+        "key": "icon",
+        "name": "选择图标",
+        "options": [],
+        "rule": "showicon==1",
+        "type": "image"
+      },
+      {
+        "_index": "pcsoyw2gr55wyzb2qz1firr28",
+        "key": "showrighticon",
+        "name": "右侧图标",
+        "options": [
+          {
+            "_index": "67c397pq4rs8bf80ffep9m76d",
+            "label": "不显示",
+            "value": "0"
+          },
+          {
+            "_index": "a0emweaji3loy50iorptvtvy9",
+            "label": "显示",
+            "value": "1"
+          }
+        ],
+        "type": "radio",
+        "value": "0"
+      },
+      {
+        "_index": "06o4yx9wcoo4wwwb8h27a3xd1",
+        "key": "righticon",
+        "name": "选择图标",
+        "options": [],
+        "rule": "showrighticon==1",
+        "type": "image"
+      },
+      {
+        "_index": "bz09sln7cx5gzs6ni1aygc54m",
+        "key": "color",
+        "name": "文字颜色",
+        "options": [],
+        "type": "color",
+        "value": "#666666"
+      },
+      {
+        "_index": "sdu32r6cp7a5qpecojskqa6q7",
+        "key": "fontsize",
+        "name": "文字大小",
+        "options": [],
+        "type": "number",
+        "value": "14"
+      },
+      {
+        "_index": "6o9tfujhtjx8z54xzefg97l01",
+        "key": "bgcolor",
+        "name": "背景颜色",
+        "options": [],
+        "type": "color",
+        "value": "#ffffff"
+      },
+      {
+        "_index": "4n04jtqd2xke7j6bfaypmdipa",
+        "key": "radius",
+        "name": "圆角",
+        "options": [],
+        "type": "number",
+        "value": "0"
+      },
+      {
+        "_index": "i6idvets15m6akjjw39wmh5lu",
+        "key": "scroll",
+        "name": "滚动速度",
+        "options": [],
+        "type": "number",
+        "value": "3"
+      }
+    ],
+    "schema": {
+      "children": [
+        {
+          "bind": "content",
+          "type": "text"
+        }
+      ],
+      "class": ["canvas-render"],
+      "style": {},
+      "tag": "div"
+    },
+    "sort": 100,
+    "status": 1
   },
   {
-    "_id": "component_image_001",
-    "key": "image-display",
-    "name": "图片组件",
-    "type": "媒体组件",
-    "icon": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "preview_image": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "description": "用于展示图片的媒体组件，支持多种显示模式和点击事件",
-    "template": "<image :src=\"src\" :mode=\"mode\" :style=\"imageStyle\" @click=\"handleClick\" />",
-    "script": "export default {\n  name: 'ImageDisplay',\n  props: {\n    src: {\n      type: String,\n      default: ''\n    },\n    mode: {\n      type: String,\n      default: 'aspectFit'\n    },\n    width: {\n      type: String,\n      default: '100%'\n    },\n    height: {\n      type: String,\n      default: 'auto'\n    },\n    borderRadius: {\n      type: Number,\n      default: 0\n    }\n  },\n  computed: {\n    imageStyle() {\n      return {\n        width: this.width,\n        height: this.height,\n        borderRadius: this.borderRadius + 'px'\n      }\n    }\n  },\n  methods: {\n    handleClick() {\n      this.$emit('click')\n    }\n  }\n}",
-    "style": "image {\n  display: block;\n  max-width: 100%;\n}",
-    "config": "{\"type\":\"image\",\"props\":{\"src\":\"\",\"mode\":\"aspectFit\",\"width\":\"100%\",\"height\":\"auto\",\"borderRadius\":0},\"events\":{\"click\":\"\"}}",
+    "_add_time": 1647849600000,
+    "category": "basic",
+    "icon": "https://env-00jxhkg5oec5.normal.cloudstatic.cn/2025/12/04/08066085-75343949-notice.png",
+    "isDynamic": false,
+    "key": "text",
+    "name": "文本",
+    "props": [
+      {
+        "data": "请输入文本",
+        "key": "content",
+        "name": "文本内容",
+        "type": "textarea",
+        "_index": "oogdxxfsiw91jw6zndojyiuiz",
+        "value": "文本内容"
+      },
+      {
+        "data": 14,
+        "key": "fontSize",
+        "name": "字体大小",
+        "type": "number",
+        "_index": "vgx5nvvij11gez5rh6iv5q9l0",
+        "value": "14"
+      },
+      {
+        "_index": "wscmn5apuao0oeja0v7regfkw",
+        "options": [],
+        "key": "lineHeight",
+        "name": "文本行高",
+        "type": "number",
+        "value": "20"
+      },
+      {
+        "_index": "uxrf7yad8monm27y54r7rovyh",
+        "options": [],
+        "key": "letterSpacing",
+        "name": "文本间距",
+        "type": "number",
+        "value": "20"
+      },
+      {
+        "data": false,
+        "key": "bold",
+        "name": "字体加粗",
+        "type": "switch",
+        "_index": "s908vzkni9zfxi2q9pvolflmz"
+      },
+      {
+        "data": "left",
+        "key": "textAlign",
+        "name": "对齐方式",
+        "options": [
+          {
+            "label": "左对齐",
+            "value": "left",
+            "_index": "k11t93g2j2f3ybakrjk04rus6"
+          },
+          {
+            "label": "居中",
+            "value": "center",
+            "_index": "ywktx4iil7wxf601g18eyh8ut"
+          },
+          {
+            "label": "右对齐",
+            "value": "right",
+            "_index": "rdlgqpr6gec2vpdy72lzuxwin"
+          }
+        ],
+        "type": "select",
+        "_index": "pu3tb2uhit2ven3y0bw8js1wo"
+      },
+      {
+        "data": "#333333",
+        "key": "color",
+        "name": "文字颜色",
+        "type": "color",
+        "_index": "mq5v6x79ecoazyj3pdv4yf0r7",
+        "value": "#000000"
+      },
+      {
+        "_index": "wm3kvmjfn1uqv30z5ajlj7lgy",
+        "options": [],
+        "key": "backgroundColor",
+        "name": "背景颜色",
+        "type": "color",
+        "value": "#ffffff"
+      },
+      {
+        "_index": "v9r1v0unt2774bou77mg65aid",
+        "options": [],
+        "key": "backgroundImage",
+        "name": "背景图片",
+        "type": "image"
+      },
+      {
+        "_index": "hwx7j0t7u2jte7k04se9l8r1s",
+        "options": [],
+        "key": "url",
+        "name": "跳转链接",
+        "type": "text"
+      }
+    ],
+    "schema": {
+      "tag": "div",
+      "class": ["canvas-render"],
+      "style": {
+        "display": "block",
+        "width": "100%",
+        "color": "${color}",
+        "fontSize": "${fontSize}px",
+        "lineHeight": "${lineHeight}px",
+        "letterSpacing": "${letterSpacing}px",
+        "fontWeight": "${bold ? 'bold' : 'normal'}",
+        "textAlign": "${textAlign}",
+        "backgroundColor": "${backgroundColor}",
+        "backgroundImage": "${backgroundImage ? 'url(' + backgroundImage + ')' : 'none'}",
+        "backgroundSize": "cover",
+        "backgroundRepeat": "no-repeat"
+      },
+      "children": [
+        {
+          "tag": "navigator",
+          "if": "url",
+          "url": "${url}",
+          "openType": "navigate",
+          "class": ["text-link"],
+          "style": {
+            "color": "${color}",
+            "textDecoration": "none"
+          },
+          "children": [
+            { "type": "text", "bind": "content" }
+          ]
+        },
+        {
+          "if": "!url",
+          "children": [
+            { "type": "text", "bind": "content" }
+          ]
+        }
+      ]
+    },
+    "sort": 11,
+    "status": 1
+  },
+  {
+    "_id": "component_image",
+    "key": "image",
+    "name": "图片",
+    "category": "basic",
+    "icon": "el-icon-picture",
+    "isDynamic": false,
+    "props": [
+      { "key": "src", "name": "图片地址", "type": "text", "value": "" },
+      { "key": "width", "name": "宽度", "type": "text", "value": "100%" },
+      { "key": "height", "name": "高度", "type": "text", "value": "200px" },
+      { "key": "borderRadius", "name": "圆角", "type": "text", "value": "0" }
+    ],
+    "schema": {
+      "tag": "div",
+      "class": ["canvas-render"],
+      "style": {
+        "width": "${width}",
+        "height": "${height}",
+        "borderRadius": "${borderRadius}",
+        "overflow": "hidden"
+      },
+      "if": "src",
+      "children": [{ "tag": "img", "attrs": { "src": "${src}" }, "style": { "width": "100%", "height": "100%", "display": "block" } }]
+    },
     "sort": 2,
     "status": 1,
-    "_add_time": 1647849600000,
-    "_update_time": 1647849600000
+    "_add_time": 1647849600000
   },
   {
-    "_id": "component_button_001",
-    "key": "button-component",
-    "name": "按钮组件",
-    "type": "基础组件",
-    "icon": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "preview_image": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "description": "交互按钮组件，支持多种样式和点击事件配置",
-    "template": "<button :class=\"buttonClass\" :style=\"buttonStyle\" :disabled=\"disabled\" @click=\"handleClick\">\n  <text v-if=\"loading\">加载中...</text>\n  <text v-else>{{ text }}</text>\n</button>",
-    "script": "export default {\n  name: 'ButtonComponent',\n  props: {\n    text: {\n      type: String,\n      default: '按钮'\n    },\n    type: {\n      type: String,\n      default: 'primary'\n    },\n    size: {\n      type: String,\n      default: 'default'\n    },\n    disabled: {\n      type: Boolean,\n      default: false\n    },\n    loading: {\n      type: Boolean,\n      default: false\n    }\n  },\n  computed: {\n    buttonClass() {\n      return [\n        'btn',\n        'btn-' + this.type,\n        'btn-' + this.size\n      ]\n    },\n    buttonStyle() {\n      return {\n        width: 'auto',\n        height: '40px',\n        borderRadius: '4px'\n      }\n    }\n  },\n  methods: {\n    handleClick() {\n      if (!this.disabled && !this.loading) {\n        this.$emit('click')\n      }\n    }\n  }\n}",
-    "style": ".btn {\n  border: none;\n  padding: 10px 20px;\n  cursor: pointer;\n  border-radius: 4px;\n  font-size: 14px;\n}\n\n.btn-primary {\n  background-color: #007bff;\n  color: white;\n}\n\n.btn-default {\n  background-color: #f8f9fa;\n  color: #333;\n  border: 1px solid #dee2e6;\n}\n\n.btn:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}",
-    "config": "{\"type\":\"button\",\"props\":{\"text\":\"按钮\",\"type\":\"primary\",\"size\":\"default\",\"disabled\":false,\"loading\":false},\"style\":{\"width\":\"auto\",\"height\":\"40px\",\"borderRadius\":\"4px\"},\"events\":{\"click\":\"\"}}",
+    "_id": "component_button",
+    "key": "button",
+    "name": "按钮",
+    "category": "basic",
+    "icon": "el-icon-circle-plus",
+    "isDynamic": false,
+    "props": [
+      { "key": "text", "name": "按钮文字", "type": "text", "value": "按钮" },
+      { "key": "bgColor", "name": "背景颜色", "type": "color", "value": "#409EFF" },
+      { "key": "textColor", "name": "文字颜色", "type": "color", "value": "#ffffff" },
+      { "key": "width", "name": "宽度", "type": "text", "value": "120px" },
+      { "key": "height", "name": "高度", "type": "text", "value": "40px" },
+      { "key": "borderRadius", "name": "圆角", "type": "text", "value": "4px" }
+    ],
+    "schema": {
+      "tag": "div",
+      "class": ["canvas-render"],
+      "children": [
+        {
+          "tag": "button",
+          "style": {
+            "width": "${width}",
+            "height": "${height}",
+            "backgroundColor": "${bgColor}",
+            "color": "${textColor}",
+            "borderRadius": "${borderRadius}",
+            "border": "none",
+            "cursor": "pointer"
+          },
+          "children": [{ "type": "text", "bind": "text" }]
+        }
+      ]
+    },
     "sort": 3,
     "status": 1,
-    "_add_time": 1647849600000,
-    "_update_time": 1647849600000
+    "_add_time": 1647849600000
   },
   {
-    "_id": "component_banner_001",
-    "key": "banner-swiper",
-    "name": "轮播图组件",
-    "type": "展示组件",
-    "icon": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "preview_image": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "description": "图片轮播展示组件，支持自动播放、指示点、导航等功能",
-    "template": "<swiper :autoplay=\"autoplay\" :interval=\"interval\" :duration=\"duration\" :indicator-dots=\"indicatorDots\" :indicator-color=\"indicatorColor\" :indicator-active-color=\"indicatorActiveColor\" class=\"banner-swiper\">\n  <swiper-item v-for=\"(image, index) in images\" :key=\"index\">\n    <image :src=\"image\" mode=\"aspectFill\" class=\"banner-image\" />\n  </swiper-item>\n</swiper>",
-    "script": "export default {\n  name: 'BannerSwiper',\n  props: {\n    images: {\n      type: Array,\n      default: () => []\n    },\n    autoplay: {\n      type: Boolean,\n      default: true\n    },\n    interval: {\n      type: Number,\n      default: 3000\n    },\n    duration: {\n      type: Number,\n      default: 500\n    },\n    indicatorDots: {\n      type: Boolean,\n      default: true\n    },\n    indicatorColor: {\n      type: String,\n      default: 'rgba(0,0,0,0.3)'\n    },\n    indicatorActiveColor: {\n      type: String,\n      default: '#000'\n    }\n  }\n}",
-    "style": ".banner-swiper {\n  width: 100%;\n  height: 200px;\n}\n\n.banner-image {\n  width: 100%;\n  height: 100%;\n}",
-    "config": "{\"type\":\"banner\",\"props\":{\"images\":[],\"autoplay\":true,\"interval\":3000,\"duration\":500,\"indicatorDots\":true,\"indicatorColor\":\"rgba(0,0,0,0.3)\",\"indicatorActiveColor\":\"#000\"},\"style\":{\"width\":\"100%\",\"height\":\"200px\"}}",
+    "_id": "component_swiper",
+    "key": "swiper",
+    "name": "轮播图",
+    "category": "basic",
+    "icon": "el-icon-picture-outline",
+    "isDynamic": false,
+    "props": [
+      { "key": "images", "name": "图片列表", "type": "array", "value": [], "options": [{ "label": "图片地址", "value": "src" }] },
+      { "key": "autoplay", "name": "自动播放", "type": "switch", "value": true },
+      { "key": "interval", "name": "间隔时间(ms)", "type": "number", "value": 3000 },
+      { "key": "indicatorDots", "name": "显示指示器", "type": "switch", "value": true }
+    ],
+    "schema": {
+      "tag": "div",
+      "class": ["canvas-render", "swiper-box"],
+      "if": "images && images.length > 0",
+      "children": [
+        {
+          "tag": "div",
+          "class": ["swiper-item"],
+          "repeat": "${images}",
+          "children": [{ "tag": "img", "attrs": { "src": "${item.src}" } }]
+        }
+      ]
+    },
     "sort": 4,
     "status": 1,
-    "_add_time": 1647849600000,
-    "_update_time": 1647849600000
+    "_add_time": 1647849600000
   },
   {
-    "_id": "component_layout_001",
-    "key": "layout-container",
-    "name": "布局容器",
-    "type": "布局组件",
-    "icon": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "preview_image": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "description": "页面布局容器组件，支持多种布局方式和样式配置",
-    "template": "<div class=\"layout-container\" :style=\"containerStyle\">\n  <slot></slot>\n</div>",
-    "script": "export default {\n  name: 'LayoutContainer',\n  props: {\n    direction: {\n      type: String,\n      default: 'column'\n    },\n    justify: {\n      type: String,\n      default: 'flex-start'\n    },\n    align: {\n      type: String,\n      default: 'stretch'\n    },\n    wrap: {\n      type: Boolean,\n      default: false\n    },\n    backgroundColor: {\n      type: String,\n      default: '#f5f5f5'\n    }\n  },\n  computed: {\n    containerStyle() {\n      return {\n        display: 'flex',\n        flexDirection: this.direction,\n        justifyContent: this.justify,\n        alignItems: this.align,\n        flexWrap: this.wrap ? 'wrap' : 'nowrap',\n        backgroundColor: this.backgroundColor,\n        width: '100%',\n        minHeight: '100px',\n        padding: '10px'\n      }\n    }\n  }\n}",
-    "style": ".layout-container {\n  box-sizing: border-box;\n}",
-    "config": "{\"type\":\"layout\",\"props\":{\"direction\":\"column\",\"justify\":\"flex-start\",\"align\":\"stretch\",\"wrap\":false},\"style\":{\"width\":\"100%\",\"minHeight\":\"100px\",\"padding\":\"10px\",\"backgroundColor\":\"#f5f5f5\"}}",
+    "_id": "component_goods_card",
+    "key": "goodsCard",
+    "name": "商品卡片",
+    "category": "basic",
+    "icon": "el-icon-goods",
+    "isDynamic": false,
+    "props": [
+      { "key": "image", "name": "商品图片", "type": "image", "value": "" },
+      { "key": "title", "name": "商品标题", "type": "text", "value": "商品标题" },
+      { "key": "price", "name": "现价", "type": "number", "value": 0 },
+      { "key": "originalPrice", "name": "原价", "type": "number", "value": 0 }
+    ],
+    "schema": {
+      "tag": "div",
+      "class": ["canvas-render", "goods-card"],
+      "children": [
+        {
+          "tag": "img",
+          "if": "image",
+          "attrs": { "src": "${image}" },
+          "class": ["goods-image"]
+        },
+        {
+          "tag": "div",
+          "if": "!image",
+          "class": ["goods-image-placeholder"],
+          "children": [{ "tag": "i", "class": ["el-icon-goods"] }]
+        },
+        {
+          "tag": "div",
+          "class": ["goods-info"],
+          "children": [
+            {
+              "tag": "div",
+              "class": ["goods-title"],
+              "children": [{ "type": "text", "bind": "title" }]
+            },
+            {
+              "tag": "div",
+              "class": ["goods-price"],
+              "children": [
+                {
+                  "tag": "span",
+                  "class": ["price"],
+                  "children": [{ "type": "text", "bind": "'￥' + price" }]
+                },
+                {
+                  "tag": "span",
+                  "if": "originalPrice > 0",
+                  "class": ["original-price"],
+                  "children": [{ "type": "text", "bind": "'￥' + originalPrice" }]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "sort": 5,
     "status": 1,
-    "_add_time": 1647849600000,
-    "_update_time": 1647849600000
+    "_add_time": 1647849600000
   },
   {
-    "_id": "component_form_001",
-    "key": "form-component",
-    "name": "表单组件",
-    "type": "表单组件",
-    "icon": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "preview_image": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "description": "表单输入组件，支持多种输入类型和验证规则",
-    "template": "<form class=\"form-component\" @submit.prevent=\"handleSubmit\">\n  <div v-for=\"field in fields\" :key=\"field.name\" class=\"form-field\">\n    <label :style=\"{width: labelWidth}\">{{ field.label }}</label>\n    <input\n      :type=\"field.type\"\n      :placeholder=\"field.placeholder\"\n      :required=\"field.required\"\n      v-model=\"formData[field.name]\"\n      class=\"form-input\"\n    />\n  </div>\n  <button type=\"submit\" class=\"form-submit\">{{ submitText }}</button>\n</form>",
-    "script": "export default {\n  name: 'FormComponent',\n  props: {\n    fields: {\n      type: Array,\n      default: () => []\n    },\n    labelWidth: {\n      type: String,\n      default: '80px'\n    },\n    submitText: {\n      type: String,\n      default: '提交'\n    }\n  },\n  data() {\n    return {\n      formData: {}\n    }\n  },\n  methods: {\n    handleSubmit() {\n      this.$emit('submit', this.formData)\n    }\n  }\n}",
-    "style": ".form-component {\n  padding: 10px;\n}\n\n.form-field {\n  display: flex;\n  align-items: center;\n  margin-bottom: 15px;\n}\n\n.form-input {\n  flex: 1;\n  padding: 8px;\n  border: 1px solid #ddd;\n  border-radius: 4px;\n  margin-left: 10px;\n}\n\n.form-submit {\n  background-color: #007bff;\n  color: white;\n  padding: 10px 20px;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}",
-    "config": "{\"type\":\"form\",\"props\":{\"fields\":[{\"name\":\"name\",\"label\":\"姓名\",\"type\":\"text\",\"required\":true,\"placeholder\":\"请输入姓名\"}],\"labelWidth\":\"80px\",\"submitText\":\"提交\"},\"style\":{\"padding\":\"10px\"}}",
+    "_id": "component_goods_list",
+    "key": "goodsList",
+    "name": "商品列表",
+    "category": "product",
+    "icon": "el-icon-goods",
+    "isDynamic": true,
+    "props": [
+      { "key": "api", "name": "数据接口", "type": "text", "value": "admin/goods/getList" },
+      { "key": "params", "name": "请求参数", "type": "text", "value": "{\"pageSize\": 10}" },
+      { "key": "listKey", "name": "列表字段名", "type": "text", "value": "list" },
+      { "key": "itemStyle", "name": "列表项样式", "type": "text", "value": "{\"width\": \"50%\"}" }
+    ],
+    "schema": {
+      "tag": "div",
+      "class": ["canvas-render", "goods-list"],
+      "children": [
+        {
+          "tag": "div",
+          "class": ["goods-item"],
+          "style": "${itemStyle}",
+          "repeat": "${list}",
+          "children": [
+            {
+              "tag": "img",
+              "attrs": { "src": "${item.image}" },
+              "class": ["goods-image"],
+              "if": "item.image"
+            },
+            {
+              "tag": "div",
+              "class": ["goods-info"],
+              "children": [
+                { "tag": "div", "class": ["goods-title"], "children": [{ "type": "text", "bind": "item.title" }] },
+                { "tag": "div", "class": ["goods-price"], "children": [{ "type": "text", "bind": "'￥' + item.price" }] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "sort": 6,
     "status": 1,
-    "_add_time": 1647849600000,
-    "_update_time": 1647849600000
-  },
-  {
-    "_id": "component_coupon_001",
-    "key": "coupon-card",
-    "name": "优惠券组件",
-    "type": "营销组件",
-    "icon": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "preview_image": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "description": "优惠券展示和领取组件，支持多种优惠券样式和领取逻辑",
-    "template": "<div class=\"coupon-card\" :style=\"cardStyle\">\n  <div class=\"coupon-left\">\n    <div class=\"coupon-amount\">{{ formatAmount }}</div>\n    <div class=\"coupon-title\">{{ title }}</div>\n  </div>\n  <div class=\"coupon-right\">\n    <div class=\"coupon-condition\">{{ condition }}</div>\n    <div class=\"coupon-time\">{{ validTime }}</div>\n    <button class=\"coupon-button\" @click=\"handleClaim\">{{ buttonText }}</button>\n  </div>\n</div>",
-    "script": "export default {\n  name: 'CouponCard',\n  props: {\n    title: {\n      type: String,\n      default: '优惠券标题'\n    },\n    amount: {\n      type: Number,\n      default: 10\n    },\n    type: {\n      type: String,\n      default: 'discount'\n    },\n    condition: {\n      type: String,\n      default: '满100可用'\n    },\n    validTime: {\n      type: String,\n      default: '有效期至2024-12-31'\n    },\n    buttonText: {\n      type: String,\n      default: '立即领取'\n    }\n  },\n  computed: {\n    formatAmount() {\n      return this.type === 'discount' ? `¥${this.amount}` : `${this.amount}折`\n    },\n    cardStyle() {\n      return {\n        width: '100%',\n        padding: '10px',\n        backgroundColor: '#ff4757',\n        color: '#fff'\n      }\n    }\n  },\n  methods: {\n    handleClaim() {\n      this.$emit('claim')\n    }\n  }\n}",
-    "style": ".coupon-card {\n  display: flex;\n  border-radius: 8px;\n  overflow: hidden;\n}\n\n.coupon-left {\n  flex: 1;\n  padding: 15px;\n}\n\n.coupon-amount {\n  font-size: 24px;\n  font-weight: bold;\n  margin-bottom: 5px;\n}\n\n.coupon-title {\n  font-size: 14px;\n  opacity: 0.9;\n}\n\n.coupon-right {\n  flex: 1;\n  padding: 15px;\n  text-align: right;\n}\n\n.coupon-condition,\n.coupon-time {\n  font-size: 12px;\n  margin-bottom: 5px;\n  opacity: 0.8;\n}\n\n.coupon-button {\n  background-color: rgba(255,255,255,0.2);\n  color: white;\n  border: 1px solid white;\n  padding: 6px 12px;\n  border-radius: 4px;\n  cursor: pointer;\n}",
-    "config": "{\"type\":\"coupon\",\"props\":{\"title\":\"优惠券标题\",\"amount\":10,\"type\":\"discount\",\"condition\":\"满100可用\",\"validTime\":\"有效期至2024-12-31\",\"buttonText\":\"立即领取\"},\"style\":{\"width\":\"100%\",\"padding\":\"10px\",\"backgroundColor\":\"#ff4757\",\"color\":\"#fff\"}}",
-    "sort": 7,
-    "status": 1,
-    "_add_time": 1647849600000,
-    "_update_time": 1647849600000
-  },
-  {
-    "_id": "component_product_001",
-    "key": "product-card",
-    "name": "商品卡片",
-    "type": "展示组件",
-    "icon": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "preview_image": "https://vkceyugu.cdn.bspapp.com/VKCEYUGU-cf0c5e69-620c-4f3c-84ab-f4619262939f/d362f700-50d2-45e6-aa50-7f93c9c5d1c5.png",
-    "description": "商品展示卡片组件，支持商品图片、名称、价格等信息展示",
-    "template": "<div class=\"product-card\">\n  <div class=\"product-image\">\n    <image :src=\"image\" mode=\"aspectFill\" />\n  </div>\n  <div class=\"product-info\">\n    <div class=\"product-name\">{{ name }}</div>\n    <div class=\"product-price\">\n      <span class=\"current-price\">¥{{ price }}</span>\n      <span v-if=\"showOriginalPrice\" class=\"original-price\">¥{{ originalPrice }}</span>\n    </div>\n    <button class=\"product-button\" @click=\"handlePurchase\">{{ buttonText }}</button>\n  </div>\n</div>",
-    "script": "export default {\n  name: 'ProductCard',\n  props: {\n    image: {\n      type: String,\n      default: ''\n    },\n    name: {\n      type: String,\n      default: '商品名称'\n    },\n    price: {\n      type: Number,\n      default: 99.00\n    },\n    originalPrice: {\n      type: Number,\n      default: 159.00\n    },\n    showOriginalPrice: {\n      type: Boolean,\n      default: true\n    },\n    buttonText: {\n      type: String,\n      default: '立即购买'\n    }\n  },\n  methods: {\n    handlePurchase() {\n      this.$emit('purchase', {\n        name: this.name,\n        price: this.price\n      })\n    }\n  }\n}",
-    "style": ".product-card {\n  width: 100%;\n  padding: 10px;\n  background-color: #fff;\n  border-radius: 8px;\n  box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n}\n\n.product-image {\n  width: 100%;\n  height: 200px;\n  overflow: hidden;\n  border-radius: 4px;\n  margin-bottom: 10px;\n}\n\n.product-image image {\n  width: 100%;\n  height: 100%;\n}\n\n.product-name {\n  font-size: 16px;\n  font-weight: bold;\n  margin-bottom: 8px;\n  color: #333;\n}\n\n.product-price {\n  margin-bottom: 10px;\n}\n\n.current-price {\n  font-size: 18px;\n  color: #ff4757;\n  font-weight: bold;\n}\n\n.original-price {\n  font-size: 14px;\n  color: #999;\n  text-decoration: line-through;\n  margin-left: 8px;\n}\n\n.product-button {\n  width: 100%;\n  background-color: #007bff;\n  color: white;\n  border: none;\n  padding: 10px;\n  border-radius: 4px;\n  cursor: pointer;\n}",
-    "config": "{\"type\":\"product\",\"props\":{\"image\":\"\",\"name\":\"商品名称\",\"price\":99.00,\"originalPrice\":159.00,\"showOriginalPrice\":true,\"buttonText\":\"立即购买\"},\"style\":{\"width\":\"100%\",\"padding\":\"10px\",\"backgroundColor\":\"#fff\",\"borderRadius\":\"8px\",\"boxShadow\":\"0 2px 4px rgba(0,0,0,0.1)\"}}",
-    "sort": 8,
-    "status": 1,
-    "_add_time": 1647849600000,
-    "_update_time": 1647849600000
+    "_add_time": 1647849600000
   }
-] 
+]

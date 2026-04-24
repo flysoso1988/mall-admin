@@ -54,6 +54,11 @@ function evaluate(expr, props) {
   }
 }
 
+const platformTagMap = {
+  navigator: 'navigator',
+  a: 'navigator',
+};
+
 function parseSchema(schema, props, h, context = {}) {
   if (!schema) return null;
 
@@ -61,11 +66,21 @@ function parseSchema(schema, props, h, context = {}) {
     if (!evaluate(schema.if, props)) return null;
   }
 
+  let tag = schema.tag;
+  if (platformTagMap[tag]) {
+    tag = platformTagMap[tag];
+  }
+
   const data = {
     class: parseClass(schema.class || [], props),
     style: parseStyle(schema.style, props),
     attrs: parseAttrs(schema.attrs, props),
   };
+
+  if (tag === 'navigator' && schema.url) {
+    data.attrs.url = resolveValue(schema.url, props);
+    data.attrs['open-type'] = schema.openType || 'navigate';
+  }
 
   if (schema.on) {
     data.on = {};
@@ -103,7 +118,7 @@ function parseSchema(schema, props, h, context = {}) {
     }
   }
 
-  return h(schema.tag, data, children);
+  return h(tag, data, children);
 }
 
 export { parseSchema, resolveValue, evaluate };

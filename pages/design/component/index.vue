@@ -43,7 +43,7 @@
     <!-- 表格组件结束 -->
 
     <!-- 添加或编辑的弹窗开始 -->
-    <vk-data-dialog v-model="form1.props.show" :title="form1.props.title" width="1300px" mode="form" :close-on-click-modal="false">
+    <vk-data-dialog v-model="form1.props.show" :title="form1.props.title" width="1300px" mode="form" :fullscreen="true" :close-on-click-modal="false">
       <vk-data-form
         ref="form1Ref"
         v-model="form1.data"
@@ -242,9 +242,23 @@
                       { value: 'color', label: '颜色选择' },
                       { value: 'image', label: '图片上传' },
                       { value: 'file', label: '文件上传' },
+                      { value: 'array', label: '数组' },
                     ],
                   },
-                  { key: 'data', title: '默认值', type: 'text' },
+                  { key: 'value', title: '默认值', type: 'text' },
+                  {
+                    key: 'options',
+                    title: '选项配置',
+                    type: 'array<object>',
+                       dialog: true,
+                    rightBtns: ['delete'],
+                    showSort: true,
+                    columns: [
+                      { key: 'label', title: '显示文本', type: 'text' },
+                      { key: 'value', title: '选项值', type: 'text' },
+                    ],
+                  },
+                  { key: 'rule', title: '显示规则', type: 'text', tips: '条件表达式，如: type === "advanced"' },
                 ],
                 tips: '添加组件需要配置的属性项',
               },
@@ -337,9 +351,9 @@
         that.form1.props.show = true;
       },
       updateBtn({ item }) {
-        this.form1.props.action = 'template/sys.table.update';
+        this.form1.props.action = 'admin/design/component/sys/update';
         this.form1.props.formType = 'update';
-        this.form1.props.title = '编辑';
+        this.form1.props.title = '编辑组件';
         this.form1.props.show = true;
         this.form1.data = item;
       },
