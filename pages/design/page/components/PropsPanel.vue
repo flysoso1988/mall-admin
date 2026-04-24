@@ -107,6 +107,13 @@ export default {
           column.tips = prop.tips;
         }
 
+        if (prop.rule) {
+          column.showRule = prop.rule;
+        }
+
+        if(prop.options) {
+          column.data = prop.options;
+        }
         return column;
       });
     },
