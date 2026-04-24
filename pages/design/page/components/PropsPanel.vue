@@ -57,7 +57,7 @@ export default {
       type: String,
       default: 'page',
     },
-    basicComponents: {
+    componentList: {
       type: Array,
       default: () => [],
     },
@@ -74,7 +74,7 @@ export default {
     currentPropsConfig() {
       if (this.selectedType === 'page') return this.pagePropsConfig;
       if (!this.selectedComponent) return [];
-      const compDef = this.basicComponents.find(c => c.type === this.selectedComponent.type);
+      const compDef = this.componentList.find(c => c.type === this.selectedComponent.type);
       if (compDef && compDef.propsConfig) return compDef.propsConfig;
       return [];
     },

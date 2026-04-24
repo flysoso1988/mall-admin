@@ -39,10 +39,14 @@
 </template>
 
 <script>
-import { componentDefs } from './ComponentDefs.js';
-
 export default {
   name: 'ComponentPanel',
+  props: {
+    componentList: {
+      type: Array,
+      default: () => [],
+    },
+  },
   data() {
     return {
       componentSearch: '',
@@ -51,10 +55,10 @@ export default {
   },
   computed: {
     basicComponents() {
-      return componentDefs.filter(c => c.category === 'basic');
+      return this.componentList.filter(c => c.category === 'basic');
     },
     productComponents() {
-      return componentDefs.filter(c => c.category === 'product');
+      return this.componentList.filter(c => c.category === 'product');
     },
     filteredBasicComponents() {
       if (!this.componentSearch) return this.basicComponents;
@@ -81,9 +85,6 @@ export default {
     onComponentClick(comp) {
       this.$emit('component-click', comp);
     },
-  },
-  mounted() {
-    this.$emit('update:basicComponents', componentDefs);
   },
 };
 </script>

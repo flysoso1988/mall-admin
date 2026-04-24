@@ -248,7 +248,8 @@
     ],
     "schema": {
       "tag": "div",
-      "class": ["canvas-render"],
+      "class": ["canvas-render", "text-component"],
+      "if": "content",
       "style": {
         "display": "block",
         "width": "100%",
@@ -261,29 +262,14 @@
         "backgroundColor": "${backgroundColor}",
         "backgroundImage": "${backgroundImage ? 'url(' + backgroundImage + ')' : 'none'}",
         "backgroundSize": "cover",
-        "backgroundRepeat": "no-repeat"
+        "backgroundRepeat": "no-repeat",
+        "cursor": "${url ? 'pointer' : 'default'}"
+      },
+      "on": {
+        "click": "url && vk.navigateTo(url)"
       },
       "children": [
-        {
-          "tag": "navigator",
-          "if": "url",
-          "url": "${url}",
-          "openType": "navigate",
-          "class": ["text-link"],
-          "style": {
-            "color": "${color}",
-            "textDecoration": "none"
-          },
-          "children": [
-            { "type": "text", "bind": "content" }
-          ]
-        },
-        {
-          "if": "!url",
-          "children": [
-            { "type": "text", "bind": "content" }
-          ]
-        }
+        { "type": "text", "bind": "content" }
       ]
     },
     "sort": 11,

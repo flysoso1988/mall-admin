@@ -53,6 +53,18 @@ export default {
           return parseSchema(schema, mergedProps, h, {
             fetch: self.fetchFn,
             itemKey: self.itemKey,
+            designMode: true,
+            vk: uni.vk,
+            navigateTo: (url) => {
+              if (!url) return;
+              if (url.startsWith('/')) {
+                uni.navigateTo({ url });
+              } else if (url.startsWith('http')) {
+                window.open(url);
+              } else {
+                uni.navigateTo({ url });
+              }
+            },
           });
         },
       };

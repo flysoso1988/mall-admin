@@ -9,10 +9,14 @@
       </div>
     </div>
     <div class="editor-body">
-      <ComponentPanel @drag-start="onComponentDragStart" @component-click="onComponentClick" @update:basicComponents="onBasicComponentsUpdate" />
+      <ComponentPanel
+        :component-list="componentDefs"
+        @drag-start="onComponentDragStart"
+        @component-click="onComponentClick"
+      />
       <Canvas
         :page-data="pageData"
-        :component-defs="basicComponents"
+        :component-defs="componentDefs"
         :selected-id="selectedComponentId"
         :dragging-index="draggingIndex"
         :drop-target-index="dropTargetIndex"
@@ -30,7 +34,7 @@
         :page-data="pageData"
         :selected-component="selectedComponent"
         :selected-type="selectedType"
-        :basic-components="basicComponents"
+        :component-list="componentDefs"
         :page-props-config="pagePropsConfig"
       />
     </div>
@@ -58,7 +62,7 @@
           backgroundColor: '#f5f5f9',
           components: [],
         },
-        basicComponents: [],
+        componentDefs: [],
         selectedComponentId: null,
         selectedType: 'page',
         draggingComponent: null,
@@ -87,7 +91,8 @@
       that.init(options);
     },
     methods: {
-      init(options) {
+      async init(options) {
+        await that.loadComponentDefs();
         if (options.id) {
           vk.callFunction({
             url: 'admin/design/page/sys/getInfo',
@@ -96,6 +101,41 @@
               that.pageData = res.data;
             },
           });
+        }
+      },
+      async loadComponentDefs() {
+        try {
+          const res = await vk.callFunction({
+            url: 'admin/design/component/sys/getList',
+            data: { pageSize: 100, status: 1 },
+          });
+          const list = res.rows || [];
+          that.componentDefs = list.map((comp) => {
+            const propsConfig = (comp.props || []).map((prop) => ({
+              key: prop.key,
+              label: prop.name,
+              type: prop.type,
+              options: prop.options || [],
+              rule: prop.rule,
+            }));
+            const defaultProps = {};
+            (comp.props || []).forEach((prop) => {
+              defaultProps[prop.key] = prop.value;
+            });
+            return {
+              type: comp.key,
+              label: comp.name,
+              icon: comp.icon,
+              category: comp.category,
+              isDynamic: comp.isDynamic,
+              schema: typeof comp.schema === 'string' ? JSON.parse(comp.schema) : comp.schema,
+              propsConfig,
+              defaultProps,
+            };
+          });
+        } catch (e) {
+          console.error('加载组件列表失败:', e);
+          that.componentDefs = [];
         }
       },
       savePage() {
@@ -136,9 +176,6 @@
       },
       onComponentClick(comp) {
         that.addComponent(comp);
-      },
-      onBasicComponentsUpdate(components) {
-        that.basicComponents = components;
       },
       onCanvasDragOver() {},
       onCanvasDrop() {

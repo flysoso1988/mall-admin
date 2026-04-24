@@ -62,11 +62,38 @@ const platformTagMap = {
 function parseSchema(schema, props, h, context = {}) {
   if (!schema) return null;
 
+  const hasTag = !!schema.tag;
+  let tag = schema.tag || 'div';
+
   if (schema.if) {
     if (!evaluate(schema.if, props)) return null;
+    if (!hasTag) {
+      let result = [];
+      if (schema.children) {
+        for (const child of schema.children) {
+          if (child.type === 'text') {
+            const text = resolveValue(child.bind, props);
+            if (text !== undefined) result.push(text);
+          } else if (child.repeat) {
+            const items = evaluate(child.repeat, props);
+            if (Array.isArray(items)) {
+              const itemKey = child.itemKey || 'item';
+              for (const item of items) {
+                const itemProps = { ...props, [itemKey]: item };
+                const node = parseSchema(child, itemProps, h, context);
+                if (node) result.push(node);
+              }
+            }
+          } else {
+            const node = parseSchema(child, props, h, context);
+            if (node) result.push(node);
+          }
+        }
+      }
+      return result.length > 0 ? result : null;
+    }
   }
 
-  let tag = schema.tag;
   if (platformTagMap[tag]) {
     tag = platformTagMap[tag];
   }
@@ -87,8 +114,9 @@ function parseSchema(schema, props, h, context = {}) {
     for (const [event, handler] of Object.entries(schema.on)) {
       if (typeof handler === 'string') {
         data.on[event] = () => {
-          const fn = new Function('props', `with(props) { return ${handler}; }`);
-          fn(props);
+          if (context.designMode) return;
+          const fn = new Function('props', 'context', `with(props) { with(context) { return ${handler}; } }`);
+          fn(props, context);
         };
       } else if (typeof handler === 'function') {
         data.on[event] = handler;
