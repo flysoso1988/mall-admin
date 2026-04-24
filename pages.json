@@ -117,6 +117,9 @@
           "path": "component/index"
         },
         {
+          "path": "component/update"
+        },
+        {
           "path": "page/index"
         },
         {

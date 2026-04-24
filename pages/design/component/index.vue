@@ -43,19 +43,6 @@
     <!-- 表格组件结束 -->
 
     <!-- 添加或编辑的弹窗开始 -->
-    <vk-data-dialog v-model="form1.props.show" :title="form1.props.title" width="1300px" mode="form" :fullscreen="true" :close-on-click-modal="false">
-      <vk-data-form
-        ref="form1Ref"
-        v-model="form1.data"
-        :rules="form1.props.rules"
-        :action="form1.props.action"
-        :form-type="form1.props.formType"
-        :columns="form1.props.columns"
-        :submit-fn="form1.props.submitFn"
-        label-width="120px"
-        @success="onFormSuccess"
-      ></vk-data-form>
-    </vk-data-dialog>
     <!-- 添加或编辑的弹窗结束 -->
 
     <!-- 页面内容结束 -->
@@ -69,12 +56,8 @@
 
   const categoryData = [
     { value: 'basic', label: '基础组件' },
-    { value: 'layout', label: '布局组件' },
-    { value: 'marketing', label: '营销组件' },
-    { value: 'display', label: '展示组件' },
-    { value: 'form', label: '表单组件' },
-    { value: 'media', label: '媒体组件' },
     { value: 'product', label: '商品组件' },
+    { value: 'other', label: '其他组件' },
   ];
 
   export default {
@@ -250,7 +233,7 @@
                     key: 'options',
                     title: '选项配置',
                     type: 'array<object>',
-                       dialog: true,
+                    dialog: true,
                     rightBtns: ['delete'],
                     showSort: true,
                     columns: [
@@ -344,23 +327,18 @@
       },
       // 显示添加页面
       addBtn() {
-        that.resetForm();
-        that.form1.props.action = 'admin/design/component/sys/add';
-        that.form1.props.formType = 'add';
-        that.form1.props.title = '添加组件';
-        that.form1.props.show = true;
+        vk.navigateTo('/pages/design/component/update');
       },
       updateBtn({ item }) {
-        this.form1.props.action = 'admin/design/component/sys/update';
-        this.form1.props.formType = 'update';
-        this.form1.props.title = '编辑组件';
-        this.form1.props.show = true;
-        this.form1.data = item;
-      },
-      // 表单提交成功回调
-      onFormSuccess() {
-        that.form1.props.show = false;
-        that.refresh();
+        vk.navigateTo({
+          url: `/pages/design/component/update?id=${item._id}`,
+          // events: {
+          //   update: item
+          // },
+          success: (res) => {
+            res.eventChannel.emit('formData', item);
+          },
+        });
       },
       // 删除按钮
       deleteBtn({ item, deleteFn }) {
