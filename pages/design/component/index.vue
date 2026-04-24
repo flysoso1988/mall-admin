@@ -76,7 +76,7 @@
     { value: 'media', label: '媒体组件' },
     { value: 'product', label: '商品组件' },
   ];
-  
+
   export default {
     data() {
       // 页面数据变量
@@ -215,7 +215,7 @@
                 type: 'select',
                 data: categoryData,
               },
-              { key: 'icon', title: '组件图标', type: 'icon', placeholder: '请选择组件图标' },
+              { key: 'icon', title: '组件图标', type: 'file-select', fileType: 'image', imageFit: 'cover' },
               { key: 'isDynamic', title: '动态组件', type: 'switch', activeValue: true, inactiveValue: false, tips: '动态组件需要从API获取数据' },
               {
                 key: 'props',
