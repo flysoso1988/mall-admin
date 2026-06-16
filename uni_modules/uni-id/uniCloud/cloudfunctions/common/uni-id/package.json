@@ -3,18 +3,18 @@
     "version": "3.3.32",
     "description": "uni-id for uniCloud",
     "main": "index.js",
-    "homepage": "https:\/\/uniapp.dcloud.io\/uniCloud\/uni-id",
+    "homepage": "https://uniapp.dcloud.io/uniCloud/uni-id",
     "repository": {
         "type": "git",
-        "url": "git+https:\/\/gitee.com\/dcloud\/uni-id.git"
+        "url": "git+https://gitee.com/dcloud/uni-id.git"
     },
     "author": "",
     "license": "Apache-2.0",
     "dependencies": {
-        "uni-config-center": "file:..\/..\/..\/..\/..\/uni-config-center\/uniCloud\/cloudfunctions\/common\/uni-config-center"
+        "uni-config-center": "file:../../../../../uni-config-center/uniCloud/cloudfunctions/common/uni-config-center"
     },
     "origin-plugin-dev-name": "vk-unicloud-admin",
-    "origin-plugin-version": "1.23.1",
+    "origin-plugin-version": "1.24.1",
     "plugin-dev-name": "vk-unicloud-admin",
-    "plugin-version": "1.23.1"
+    "plugin-version": "1.24.1"
 }

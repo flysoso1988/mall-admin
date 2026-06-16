@@ -8,7 +8,8 @@
         "leftWindow": false,
         "navigationBarTitleText": "登录"
       }
-    }
+    },
+    { "path": "pages_template/components/icons/vk-icons" }
   ],
   "subPackages": [
     {

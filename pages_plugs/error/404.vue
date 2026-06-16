@@ -1,28 +1,28 @@
 <template>
-  <view class="page-body">
+  <div class="page-body">
     <image src="../../static/icon/icon-404.svg"></image>
-    <view class="title">
-      <text class="code">404</text>
-      <text class="tips">抱歉，你访问的页面不存在</text>
-      <text class="tips">{{ errMsg }}</text>
-      <text class="btn" @tap="to_index_page">返回首页</text>
-    </view>
-  </view>
+    <div class="title">
+      <span class="code">404</span>
+      <span class="tips">{{ $t('vk.error.pageNotFoundTips') }}</span>
+      <span class="tips">{{ errMsg }}</span>
+      <span class="btn" @tap="toHome">{{ $t('vk.error.backToHome') }}</span>
+    </div>
+  </div>
 </template>
 
 <script>
   export default {
     data() {
-      return {};
+      return {
+        errMsg: '',
+      };
     },
     onLoad(query) {
       this.errMsg = query.errMsg || '';
     },
     methods: {
-      to_index_page() {
-        uni.navigateTo({
-          url: '/pages/index/index',
-        });
+      toHome() {
+        uni.vk.navigateToHome();
       },
     },
   };
@@ -36,14 +36,14 @@
   }
   .page-body {
     display: flex;
-    padding-top: 250rpx;
+    padding-top: 125px;
     justify-content: center;
 
     .title {
       display: flex;
       flex-direction: column;
-      padding-top: 120rpx;
-      margin-left: 200rpx;
+      padding-top: 60px;
+      margin-left: 100px;
     }
     .code {
       margin-bottom: 24px;
@@ -63,11 +63,11 @@
       color: #fff;
       background-color: #2d8cf0;
       border-color: #2d8cf0;
-      width: 200rpx;
-      height: 85rpx;
-      border-radius: 6rpx;
+      width: 150px;
+      height: 42px;
+      border-radius: 3px;
       text-align: center;
-      line-height: 85rpx;
+      line-height: 42px;
     }
     .btn:hover {
       cursor: pointer;

@@ -10,9 +10,9 @@
     "author": "",
     "license": "ISC",
     "dependencies": {
-        "uni-config-center": "file:..\/..\/..\/uni_modules\/uni-config-center\/uniCloud\/cloudfunctions\/common\/uni-config-center",
-        "uni-id": "file:..\/..\/..\/uni_modules\/uni-id\/uniCloud\/cloudfunctions\/common\/uni-id",
-        "vk-unicloud": "file:..\/..\/..\/uni_modules\/vk-unicloud\/uniCloud\/cloudfunctions\/common\/vk-unicloud"
+        "uni-config-center": "file:../../../uni_modules/uni-config-center/uniCloud/cloudfunctions/common/uni-config-center",
+        "uni-id": "file:../../../uni_modules/uni-id/uniCloud/cloudfunctions/common/uni-id",
+        "vk-unicloud": "file:../../../uni_modules/vk-unicloud/uniCloud/cloudfunctions/common/vk-unicloud"
     },
     "private": true,
     "cloudfunction-config": {
@@ -26,7 +26,7 @@
     },
     "extensions": {},
     "origin-plugin-dev-name": "vk-unicloud-admin",
-    "origin-plugin-version": "1.23.1",
+    "origin-plugin-version": "1.24.1",
     "plugin-dev-name": "vk-unicloud-admin",
-    "plugin-version": "1.23.1"
+    "plugin-version": "1.24.1"
 }

@@ -12,6 +12,7 @@ export default {
   // 登录页面路径
   login: {
     url: '/pages/login/index',
+    // 显示在login页面的测试用户列表
     testUser: {
       show: false, // 是否显示
       list: [
@@ -28,6 +29,10 @@ export default {
   // 404 Not Found 错误页面路径
   error: {
     url: '/pages_plugs/error/404',
+  },
+  // 403 无权限页面路径
+  noPermission: {
+    url: '/pages_plugs/error/403',
   },
   // 前端默认时区（中国为8）
   targetTimezone: 8,
@@ -49,6 +54,16 @@ export default {
      */
     mode: 2,
     list: ['/pages/login/*', '/pages_template/element/*', '/pages_template/components/form/*', '/pages_template/components/icons/*'],
+  },
+  // 需要检查菜单权限的页面列表
+  checkPermissionPages: {
+    /**
+     * 如果 mode = 1 则代表list内的页面需要检查菜单权限，不在list内的页面不需要检查
+     * 如果 mode = 2 则代表list内的页面不需要检查菜单权限，不在list内的页面需要检查
+     * 注意: list内是通配符表达式，非正则表达式，如果一个页面不在左侧菜单中，但需要能访问，则需要在此设置
+     */
+    mode: 2,
+    list: ['/pages/index/index', '/pages/login/*'],
   },
   // 需要检查是否哪些请求需要加密通信
   checkEncryptRequest: {
@@ -140,19 +155,20 @@ export default {
   },
   // 页面风格
   pageStyle: {
-    // 表单组件和表格组件的size
+    // 表单组件和表格组件的size，设为auto时，屏幕像素大于1600，则使用medium，否则使用small，且全局变量 `this.$global.size` 可获得实际生效的值
     size: 'auto', // medium / small / mini / auto
   },
   // 左侧菜单
   sideBar: {
     // 配置静态菜单列表
     staticMenu: staticMenu,
-    defaultOpeneds: ['components-admin'], // 默认展开的菜单项的menu_id
+    defaultOpeneds: ['components-admin'], // 默认展开的菜单项的 menu_id
+    navigateMode: 'redirectTo', // 默认 redirectTo，可选项为 navigateTo
   },
   // 顶部菜单
   topBar: {
     // 是否启用 menuTabs
-    showMenuTabs: false,
+    showMenuTabs: true,
     // logo显示模式，1 纯图片模式 2 图片+文字模式
     logoMode: 1,
     // logo标题
