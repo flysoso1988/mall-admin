@@ -20,8 +20,8 @@
 </template>
 
 <script>
-var that; // 当前页面对象
-var vk = uni.vk; // vk实例
+let that; // 当前页面对象
+let vk = uni.vk; // vk实例
 export default {
 	props: {
 		value: {
@@ -36,7 +36,7 @@ export default {
 		}
 	},
 	data: function() {
-		// 组件创建时,进行数据初始化
+		// 组件创建时，进行数据初始化
 		return {
 			page: {
 				title: "预览",
