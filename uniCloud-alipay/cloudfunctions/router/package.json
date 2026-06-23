@@ -19,14 +19,14 @@
         "concurrency": 1,
         "memorySize": 512,
         "path": "",
-        "timeout": 900,
+        "timeout": 7200,
         "triggers": [],
         "runtime": "Nodejs18",
         "keepRunningAfterReturn": false
     },
     "extensions": {},
     "origin-plugin-dev-name": "vk-unicloud-admin",
-    "origin-plugin-version": "1.24.1",
+    "origin-plugin-version": "1.25.0",
     "plugin-dev-name": "vk-unicloud-admin",
-    "plugin-version": "1.24.1"
+    "plugin-version": "1.25.0"
 }
