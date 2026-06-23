@@ -42,7 +42,7 @@ var cloudObject = {
     let { uid } = this.getClientInfo(); // 获取客户端信息
     // 业务逻辑开始-----------------------------------------------------------
 res = await vk.baseDao.select({
-  dbName:"vk-mall-product",
+  dbName:"vk-mall-goods",
   getCount: true,
   pageIndex:1,
   pageSize:20,
@@ -62,7 +62,7 @@ res = await vk.baseDao.select({
     let { uid } = this.getClientInfo(); // 获取客户端信息
     // 业务逻辑开始-----------------------------------------------------------
     res.num = await vk.baseDao.del({
-	  dbName: "vk-mall-product",
+	  dbName: "vk-mall-goods",
 	  whereJson: {
 		_id: _.neq(null)
 	  }

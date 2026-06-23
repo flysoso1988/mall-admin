@@ -51,7 +51,7 @@ module.exports = {
     try {
       const updateRes = await vk.baseDao.updateById({
         db: transaction,
-        dbName: "vk-mall-product",
+        dbName: "vk-mall-goods",
         id: _id,
         dataJson: {
           name,
@@ -95,12 +95,12 @@ module.exports = {
         let item = sku_list[i];
         sku_list[i]["sku_name"] = item.sku_name_arr.join(" / ");
 		sku_list[i]["name"] = name;
-        sku_list[i]["product_id"] = _id;
+        sku_list[i]["goods_id"] = _id;
       }
 
 	  const addRes = await vk.baseDao.adds({
 		db: transaction,
-		dbName:"vk-mall-product-sku",
+		dbName:"vk-mall-goods-sku",
 		dataJson:sku_list,
 	  })
 
@@ -113,9 +113,9 @@ module.exports = {
 	  }
 
 	  const delRes = await vk.baseDao.del({
-		dbName:"vk-mall-product-sku",
+		dbName:"vk-mall-goods-sku",
 		whereJson:{
-			product_id:_id,
+			goods_id:_id,
 		}
 	  })
 

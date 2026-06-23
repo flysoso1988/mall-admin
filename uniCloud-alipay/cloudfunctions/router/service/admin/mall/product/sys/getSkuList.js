@@ -14,7 +14,7 @@ module.exports = {
     // 业务逻辑开始-----------------------------------------------------------
     // 可写与数据库的交互逻辑等等
 
-    let dbName = "vk-mall-product-sku";
+    let dbName = "vk-mall-goods-sku";
     res = await vk.baseDao.getTableData({
       dbName,
       data,

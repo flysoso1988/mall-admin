@@ -16,7 +16,7 @@ module.exports = {
 		if(vk.pubfn.isNull(ids)){
 			return { code : -1, msg : 'id不能为空' };
 		}
-		let dbName = "vk-mall-product";
+		let dbName = "vk-mall-goods";
 		await vk.baseDao.del({
 			dbName,
 			whereJson:{

@@ -5,3 +5,4 @@ unpackage
 !unpackage/res
 uniCloud-alipay/cloudfunctions/router/router.param.json
 /.codegraph
+/.reasonix

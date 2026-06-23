@@ -19,7 +19,7 @@ module.exports = {
     let res = { code: 0, msg: "" };
     // 业务逻辑开始-----------------------------------------------------------
     res = await vk.baseDao.getTableData({
-      dbName: "vk-mall-product",
+      dbName: "vk-mall-goods",
       data,
       sortArr: [{ name: "sort", type: "asc" }],
       foreignDB: [
@@ -31,9 +31,9 @@ module.exports = {
           as: "categoryList",
         },
         {
-          dbName: "vk-mall-product-sku", // 副表名
+          dbName: "vk-mall-goods-sku", // 副表名
           localKey: "_id", // 主表外键字段名
-          foreignKey: "product_id", // 副表外键字段名
+          foreignKey: "goods_id", // 副表外键字段名
           as: "sku_list",
         },
       ],

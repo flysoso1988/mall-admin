@@ -46,7 +46,7 @@ module.exports = {
     try {
       res.id = await vk.baseDao.add({
         db: transaction,
-        dbName: "vk-mall-product",
+        dbName: "vk-mall-goods",
         dataJson: {
           name,
           cover,
@@ -81,11 +81,11 @@ module.exports = {
         let item = sku_list[i];
         sku_list[i]["sku_name"] = item.sku_name_arr.join(" / ");
         sku_list[i]["name"] = name;
-        sku_list[i]["product_id"] = res.id;
+        sku_list[i]["goods_id"] = res.id;
       }
       await vk.baseDao.adds({
         db: transaction,
-        dbName: "vk-mall-product-sku",
+        dbName: "vk-mall-goods-sku",
         dataJson: sku_list,
       });
       await transaction.commit();

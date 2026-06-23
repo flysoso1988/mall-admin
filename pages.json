@@ -52,7 +52,7 @@
     },
     {
       "root": "pages/shop",
-      "pages": [{ "path": "index/list" }, { "path": "setting/index" }]
+      "pages": [{ "path": "index/list" }, { "path": "audit/list" }, { "path": "setting/index" }]
     },
     {
       "root": "pages/member",

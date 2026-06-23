@@ -156,7 +156,7 @@ export default {
   // 页面风格
   pageStyle: {
     // 表单组件和表格组件的size，设为auto时，屏幕像素大于1600，则使用medium，否则使用small，且全局变量 `this.$global.size` 可获得实际生效的值
-    size: 'auto', // medium / small / mini / auto
+    size: 'small', // medium / small / mini / auto
   },
   // 左侧菜单
   sideBar: {
@@ -168,7 +168,7 @@ export default {
   // 顶部菜单
   topBar: {
     // 是否启用 menuTabs
-    showMenuTabs: true,
+    showMenuTabs: false,
     // logo显示模式，1 纯图片模式 2 图片+文字模式
     logoMode: 1,
     // logo标题

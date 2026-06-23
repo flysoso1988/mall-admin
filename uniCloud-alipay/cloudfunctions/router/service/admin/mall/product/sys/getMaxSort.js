@@ -13,7 +13,7 @@ module.exports = {
 		let res = { code: 0, msg: "" };
 		// 业务逻辑开始-----------------------------------------------------------
 		res.sort = await vk.baseDao.max({
-			dbName: "vk-mall-product", // 表名
+			dbName: "vk-mall-goods", // 表名
 			fieldName: "sort", // 需要取最大值的字段名
 			whereJson: { // 条件
 

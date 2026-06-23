@@ -51,7 +51,7 @@ var cloudObject = {
     // 业务逻辑开始-----------------------------------------------------------
     const { id } = data;
     let info = await vk.baseDao.findById({
-      dbName: 'vk-mall-product',
+      dbName: 'vk-mall-goods',
       id: id,
       fieldJson: {},
     });

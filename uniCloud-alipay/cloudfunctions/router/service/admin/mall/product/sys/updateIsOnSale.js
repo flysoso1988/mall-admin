@@ -13,7 +13,7 @@ module.exports = {
 		let res = { code: 0, msg: "" };
 		// 业务逻辑开始-----------------------------------------------------------
 		let num = await vk.baseDao.update({
-			dbName: "vk-mall-product",
+			dbName: "vk-mall-goods",
 			whereJson: {
 				_id: _.in(ids)
 			},
